@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Publicacoes;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\Publicacao;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -29,12 +30,16 @@ class PublicacaoIndex extends Component
 
     public function toggleLida(int $id): void
     {
+        Gate::authorize('publicacoes.tratar');
+
         $pub = Publicacao::where('escritorio_id', Auth::user()->escritorio_id)->findOrFail($id);
         $pub->update(['lida' => ! $pub->lida]);
     }
 
     public function marcarTodasLidas(): void
     {
+        Gate::authorize('publicacoes.tratar');
+
         Publicacao::where('escritorio_id', Auth::user()->escritorio_id)->where('lida', false)->update(['lida' => true]);
     }
 

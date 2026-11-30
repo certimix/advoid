@@ -1,5 +1,5 @@
 <div wire:key="kb-{{ $p->id }}"
-     draggable="true"
+     draggable="{{ auth()->user()->can('processos.editar') ? 'true' : 'false' }}"
      @dragstart="dragId = {{ $p->id }}"
      class="cursor-grab rounded-lg border border-gray-200 bg-white p-3 shadow-sm active:cursor-grabbing dark:border-gray-700 dark:bg-gray-800">
     <a href="{{ route('processos.show', $p) }}" wire:navigate class="block">

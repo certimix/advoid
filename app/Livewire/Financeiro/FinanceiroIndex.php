@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Financeiro;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\LancamentoFinanceiro;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -25,6 +26,11 @@ class FinanceiroIndex extends Component
 
     #[Url]
     public string $periodo = 'este_mes';
+
+    public function boot(): void
+    {
+        Gate::authorize('financeiro.gerir');
+    }
 
     public function updating($name): void
     {

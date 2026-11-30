@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Processos;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\FaseProcesso;
 use App\Models\Processo;
 use Illuminate\Support\Facades\Auth;
@@ -17,6 +18,8 @@ class ProcessoKanban extends Component
 
     public function mover($processoId, $faseId = null): void
     {
+        Gate::authorize('processos.editar');
+
         $eid = Auth::user()->escritorio_id;
 
         if ($faseId) {
@@ -30,6 +33,8 @@ class ProcessoKanban extends Component
 
     public function criarFasesPadrao(): void
     {
+        Gate::authorize('processos.editar');
+
         $eid = Auth::user()->escritorio_id;
 
         $defaults = [

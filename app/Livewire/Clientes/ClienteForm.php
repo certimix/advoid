@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Clientes;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\Cliente;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -28,6 +29,11 @@ class ClienteForm extends Component
     public ?string $uf = null;
     public ?string $observacoes = null;
     public bool $ativo = true;
+
+    public function boot(): void
+    {
+        Gate::authorize('clientes.editar');
+    }
 
     public function mount(?Cliente $cliente = null): void
     {

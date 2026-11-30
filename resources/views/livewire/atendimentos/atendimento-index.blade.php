@@ -4,10 +4,12 @@
             <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Atendimentos</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">Cada caso do cliente, da primeira conversa até virar processo.</p>
         </div>
+        @can('atendimentos.editar')
         <a href="{{ route('atendimentos.create') }}" wire:navigate
            class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700">
             + Novo atendimento
         </a>
+        @endcan
     </div>
 
     <div class="flex flex-wrap gap-2">

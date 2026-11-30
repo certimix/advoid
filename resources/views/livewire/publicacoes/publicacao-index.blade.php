@@ -10,9 +10,13 @@
         </div>
         <div class="flex gap-2">
             @if ($naoLidas > 0)
+                @can('publicacoes.tratar')
                 <button wire:click="marcarTodasLidas" class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Marcar todas lidas ({{ $naoLidas }})</button>
+                @endcan
             @endif
+            @can('publicacoes.tratar')
             <a href="{{ route('publicacoes.create') }}" wire:navigate class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700">+ Nova publicação</a>
+            @endcan
         </div>
     </div>
 
@@ -43,10 +47,14 @@
                         <p class="mt-2 whitespace-pre-line text-sm text-gray-800 dark:text-gray-200">{{ \Illuminate\Support\Str::limit($pub->conteudo, 400) }}</p>
                     </div>
                     <div class="flex shrink-0 flex-col items-end gap-2">
+                        @can('publicacoes.tratar')
                         <button wire:click="toggleLida({{ $pub->id }})" class="rounded-lg border px-2.5 py-1 text-xs font-medium {{ $pub->lida ? 'border-gray-300 text-gray-500 dark:border-gray-600' : 'border-primary-500 text-primary-600' }}">
                             {{ $pub->lida ? 'Marcar não lida' : 'Marcar lida' }}
                         </button>
+                        @endcan
+                        @can('publicacoes.tratar')
                         <a href="{{ route('publicacoes.edit', $pub) }}" wire:navigate class="text-xs text-gray-400 hover:text-primary-600">Editar</a>
+                        @endcan
                     </div>
                 </div>
             </div>

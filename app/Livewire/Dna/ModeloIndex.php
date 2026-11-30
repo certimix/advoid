@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Dna;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\ModeloPeca;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -35,6 +36,8 @@ class ModeloIndex extends Component
 
     public function excluir(int $id): void
     {
+        Gate::authorize('modelos.editar');
+
         ModeloPeca::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->delete();
     }
 

@@ -21,9 +21,11 @@
     @if ($fases->isEmpty())
         <div class="rounded-xl border border-dashed border-gray-300 p-10 text-center dark:border-gray-600">
             <p class="text-sm text-gray-500">Nenhuma fase cadastrada neste quadro.</p>
+            @can('processos.editar')
             <button wire:click="criarFasesPadrao" class="mt-3 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700">
                 Criar fases padrão
             </button>
+            @endcan
         </div>
     @endif
 

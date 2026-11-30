@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Equipes;
 
+use Illuminate\Support\Facades\Gate;
 use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Equipe;
 use App\Models\User;
@@ -19,6 +20,11 @@ class EquipeForm extends Component
     public string $nome = '';
     public ?string $descricao = null;
     public array $membros = [];
+
+    public function boot(): void
+    {
+        Gate::authorize('equipes.gerir');
+    }
 
     public function mount(?Equipe $equipe = null): void
     {

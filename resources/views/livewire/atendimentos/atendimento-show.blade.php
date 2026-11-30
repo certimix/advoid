@@ -15,7 +15,9 @@
                 @if ($atendimento->area) · {{ ucfirst($atendimento->area) }} @endif
             </p>
         </div>
+        @can('atendimentos.editar')
         <a href="{{ route('atendimentos.edit', $atendimento) }}" wire:navigate class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700">Editar</a>
+        @endcan
     </div>
 
     <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
@@ -50,13 +52,17 @@
             </div>
         @else
             <div class="flex flex-wrap items-center gap-3">
+                @can('processos.editar')
                 <button wire:click="converterEmProcesso" class="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700">
                     Converter em processo
                 </button>
+                @endcan
                 @if ($atendimento->status !== 'encerrado')
+                    @can('atendimentos.editar')
                     <button wire:click="encerrar" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700">
                         Encerrar atendimento
                     </button>
+                    @endcan
                 @endif
                 <span class="text-xs text-gray-400">A conversão cria um processo com o cliente, área e relato deste atendimento.</span>
             </div>

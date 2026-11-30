@@ -138,6 +138,7 @@
             <p class="mt-2">Versão das regras: {{ $resultado['versao_regras'] }}.</p>
         </section>
 
+        @can('prazos.confirmar')
         <form wire:submit="confirmar" class="grid grid-cols-1 gap-4 rounded-xl bg-white p-5 shadow-sm md:grid-cols-4">
             <div class="md:col-span-4">
                 <label for="titulo" class="mb-1 block text-sm font-medium text-gray-700">Título do prazo</label>
@@ -174,5 +175,6 @@
                 </button>
             </div>
         </form>
+        @endcan
     @endif
 </div>

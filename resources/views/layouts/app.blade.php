@@ -21,8 +21,12 @@
         ['financeiro.index', 'Financeiro', 'M3 6.75h18v10.5H3zM12 14.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z'],
         ['dna.index', 'DNA Jurídico', 'M6 3.75h8.25L18 7.5v12.75a.75.75 0 0 1-.75.75H6a.75.75 0 0 1-.75-.75V4.5A.75.75 0 0 1 6 3.75ZM13.5 3.75V7.5H18M8.25 12h7.5M8.25 15.75h7.5'],
         ['publicacoes.index', 'Publicações', 'M15 17.25a3 3 0 0 1-6 0M18 9A6 6 0 0 0 6 9c0 4.5-2.25 5.25-2.25 5.25h16.5S18 13.5 18 9Z'],
+        ['usuarios.index', 'Usuários', 'M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0'],
         ['equipes.index', 'Equipes', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19.5a6 6 0 0 1 12 0M16.5 11.25a2.5 2.5 0 1 0 0-5M16.5 13.5a5 5 0 0 1 4.5 2.78'],
     ];
+    // itens que só aparecem para quem tem a permissão
+    $exige = ['financeiro.index' => 'financeiro.gerir', 'usuarios.index' => 'usuarios.gerir', 'equipes.index' => 'equipes.gerir'];
+    $nav = array_filter($nav, fn ($item) => ! isset($exige[$item[0]]) || auth()->user()?->can($exige[$item[0]]));
     $ativo = fn ($rota) => request()->routeIs(explode('.', $rota)[0] . '*');
 @endphp
 
@@ -57,13 +61,15 @@
             </nav>
 
             <div class="border-t border-gray-100 p-3">
+                @can('escritorio.gerir')
                 <a href="{{ route('escritorio.settings') }}" wire:navigate @click="open = false"
                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-100 hover:text-gray-900 {{ $ativo('escritorio.settings') ? 'bg-primary-50 text-primary-700' : '' }}">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.28c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.43.991.004.085.004.17 0 .255-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124-.072.044-.146.086-.22.128-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87-.074-.04-.147-.083-.22-.127-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.998 6.998 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
                     Meu escritório
                 </a>
+                @endcan
                 <div class="mt-2 flex items-center justify-between px-3">
-                    <span class="truncate text-sm text-gray-500">{{ auth()->user()?->name }}</span>
+                    <a href="{{ route('conta') }}" wire:navigate class="truncate text-sm text-gray-500 hover:text-primary-600" title="Minha conta">{{ auth()->user()?->name }}</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="text-sm font-medium text-gray-500 hover:text-primary-600">Sair</button>

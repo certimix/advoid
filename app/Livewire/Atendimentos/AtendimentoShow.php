@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Atendimentos;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\Atendimento;
 use App\Models\Processo;
 use Illuminate\Support\Facades\Auth;
@@ -21,6 +22,8 @@ class AtendimentoShow extends Component
 
     public function converterEmProcesso()
     {
+        Gate::authorize('processos.editar');
+
         if ($this->atendimento->processo_id) {
             return $this->redirectRoute('processos.show', $this->atendimento->processo_id, navigate: true);
         }
@@ -53,6 +56,8 @@ class AtendimentoShow extends Component
 
     public function encerrar(): void
     {
+        Gate::authorize('atendimentos.editar');
+
         $this->atendimento->update(['status' => 'encerrado']);
         $this->atendimento->refresh();
     }

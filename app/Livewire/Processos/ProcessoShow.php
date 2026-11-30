@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Processos;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\Processo;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -36,6 +37,8 @@ class ProcessoShow extends Component
 
     public function addParte(): void
     {
+        Gate::authorize('processos.editar');
+
         $this->validate([
             'parte_nome' => ['required', 'string', 'max:255'],
             'parte_tipo' => ['required', 'string'],
@@ -55,12 +58,16 @@ class ProcessoShow extends Component
 
     public function removerParte(int $id): void
     {
+        Gate::authorize('processos.editar');
+
         $this->processo->partes()->whereKey($id)->delete();
         $this->processo->refresh();
     }
 
     public function addMovimentacao(): void
     {
+        Gate::authorize('andamentos.lancar');
+
         $this->validate([
             'mov_data'      => ['required', 'date'],
             'mov_descricao' => ['required', 'string'],
@@ -83,6 +90,8 @@ class ProcessoShow extends Component
 
     public function addPrazo(): void
     {
+        Gate::authorize('prazos.confirmar');
+
         $this->validate([
             'prazo_titulo' => ['required', 'string', 'max:255'],
             'prazo_data'   => ['required', 'date'],
@@ -107,6 +116,8 @@ class ProcessoShow extends Component
 
     public function concluirPrazo(int $id): void
     {
+        Gate::authorize('prazos.confirmar');
+
         $this->processo->prazos()->whereKey($id)->update([
             'status'       => 'cumprido',
             'concluido_em' => now(),
@@ -116,11 +127,18 @@ class ProcessoShow extends Component
 
     public function render()
     {
+        if ($this->aba === 'financeiro') {
+            Gate::authorize('financeiro.gerir');
+        }
+
         $this->processo->load([
             'cliente', 'advogado', 'fase', 'partes', 'movimentacoes',
             'prazos' => fn ($q) => $q->orderByRaw("CASE status WHEN 'pendente' THEN 0 WHEN 'atrasado' THEN 1 WHEN 'cumprido' THEN 2 ELSE 3 END")->orderBy('data_prazo'),
-            'lancamentos' => fn ($q) => $q->latest('vencimento'),
         ]);
+
+        if (Gate::allows('financeiro.gerir')) {
+            $this->processo->load(['lancamentos' => fn ($q) => $q->latest('vencimento')]);
+        }
 
         return view('livewire.processos.processo-show');
     }

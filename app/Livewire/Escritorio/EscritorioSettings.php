@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Escritorio;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\Escritorio;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -29,6 +30,11 @@ class EscritorioSettings extends Component
     public ?string $uf = null;
 
     public $logo = null; // upload temporário
+
+    public function boot(): void
+    {
+        Gate::authorize('escritorio.gerir');
+    }
 
     public function mount(): void
     {

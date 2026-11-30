@@ -13,7 +13,9 @@
                 @unless ($cliente->ativo) · <span class="text-red-500">inativo</span> @endunless
             </p>
         </div>
+        @can('clientes.editar')
         <a href="{{ route('clientes.edit', $cliente) }}" wire:navigate class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700">Editar</a>
+        @endcan
     </div>
 
     <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
@@ -44,7 +46,9 @@
         <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
             <div class="mb-3 flex items-center justify-between">
                 <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Processos</h2>
+                @can('processos.editar')
                 <a href="{{ route('processos.create') }}" wire:navigate class="text-xs text-primary-600 hover:underline">+ Novo</a>
+                @endcan
             </div>
             <div class="divide-y divide-gray-100 dark:divide-gray-700">
                 @forelse ($cliente->processos as $p)
@@ -61,7 +65,9 @@
         <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
             <div class="mb-3 flex items-center justify-between">
                 <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Atendimentos</h2>
+                @can('atendimentos.editar')
                 <a href="{{ route('atendimentos.create') }}" wire:navigate class="text-xs text-primary-600 hover:underline">+ Novo</a>
+                @endcan
             </div>
             <div class="divide-y divide-gray-100 dark:divide-gray-700">
                 @forelse ($cliente->atendimentos as $a)

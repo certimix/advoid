@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Financeiro;
 
+use Illuminate\Support\Facades\Gate;
 use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\CategoriaFinanceira;
 use App\Models\Cliente;
@@ -28,6 +29,11 @@ class LancamentoForm extends Component
     public string $status = 'pendente';
     public ?string $forma_pagamento = null;
     public ?string $observacoes = null;
+
+    public function boot(): void
+    {
+        Gate::authorize('financeiro.gerir');
+    }
 
     public function mount(?LancamentoFinanceiro $lancamento = null): void
     {

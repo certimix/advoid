@@ -8,10 +8,12 @@
             <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Agenda</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">Audiências, julgamentos, perícias e compromissos do escritório.</p>
         </div>
+        @can('agenda.editar')
         <a href="{{ route('agenda.create') }}" wire:navigate
            class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700">
             + Novo compromisso
         </a>
+        @endcan
     </div>
 
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -81,9 +83,15 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 @if ($c->status === 'agendado')
+                                    @can('agenda.editar')
                                     <button wire:click="marcarRealizado({{ $c->id }})" class="rounded-lg border border-green-500 px-2.5 py-1 text-xs font-medium text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30">✓ Realizado</button>
+                                    @endcan
+                                    @can('agenda.editar')
                                     <a href="{{ route('agenda.edit', $c) }}" wire:navigate class="rounded-lg border border-gray-300 px-2.5 py-1 text-xs text-gray-600 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300">Editar</a>
+                                    @endcan
+                                    @can('agenda.editar')
                                     <button wire:click="cancelar({{ $c->id }})" class="text-xs text-red-500 hover:underline">Cancelar</button>
+                                    @endcan
                                 @elseif ($c->status === 'realizado')
                                     <span class="text-xs font-medium text-green-600">✓ Realizado</span>
                                 @else

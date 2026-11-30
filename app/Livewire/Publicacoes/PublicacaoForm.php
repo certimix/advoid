@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Publicacoes;
 
+use Illuminate\Support\Facades\Gate;
 use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Processo;
 use App\Models\Publicacao;
@@ -22,6 +23,11 @@ class PublicacaoForm extends Component
     public ?string $numero_processo = null;
     public string $conteudo = '';
     public bool $lida = false;
+
+    public function boot(): void
+    {
+        Gate::authorize('publicacoes.tratar');
+    }
 
     public function mount(?Publicacao $publicacao = null): void
     {

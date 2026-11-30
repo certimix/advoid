@@ -4,10 +4,12 @@
             <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Gestão de Processos</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">Gerencie seus processos, audiências e prazos.</p>
         </div>
+        @can('processos.editar')
         <a href="{{ route('processos.create') }}" wire:navigate
            class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700">
             + Novo Processo
         </a>
+        @endcan
     </div>
 
     <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">

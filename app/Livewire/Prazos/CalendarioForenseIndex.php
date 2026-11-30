@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Prazos;
 
+use Illuminate\Support\Facades\Gate;
 use App\Domain\Prazos\TipoOcorrencia;
 use App\Models\CalendarioForense;
 use Illuminate\Support\Carbon;
@@ -22,6 +23,8 @@ class CalendarioForenseIndex extends Component
 
     public function adicionar(): void
     {
+        Gate::authorize('calendario.gerir');
+
         $dados = $this->validate([
             'tipo'        => ['required', Rule::enum(TipoOcorrencia::class)],
             'inicio'      => ['required', 'date_format:Y-m-d'],
@@ -54,6 +57,8 @@ class CalendarioForenseIndex extends Component
 
     public function remover(int $id): void
     {
+        Gate::authorize('calendario.gerir');
+
         CalendarioForense::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->delete();
     }
 

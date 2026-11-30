@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Equipes;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\Equipe;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -10,6 +11,11 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class EquipeIndex extends Component
 {
+    public function boot(): void
+    {
+        Gate::authorize('equipes.gerir');
+    }
+
     public function excluir(int $id): void
     {
         Equipe::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->delete();

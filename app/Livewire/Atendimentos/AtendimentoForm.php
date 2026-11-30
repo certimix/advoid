@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Atendimentos;
 
+use Illuminate\Support\Facades\Gate;
 use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Atendimento;
 use App\Models\Cliente;
@@ -25,6 +26,11 @@ class AtendimentoForm extends Component
     public ?string $origem = null;
     public string $status = 'em_andamento';
     public ?string $descricao = null;
+
+    public function boot(): void
+    {
+        Gate::authorize('atendimentos.editar');
+    }
 
     public function mount(?Atendimento $atendimento = null): void
     {

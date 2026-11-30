@@ -10,7 +10,7 @@ DNA de peças, Documentos e Equipes.
 - PHP 8.3+ · Laravel 13
 - Livewire 3 (UI reativa, sem SPA)
 - Tailwind CSS v4 (paleta definida em `resources/css/app.css`)
-- Spatie Laravel Permission (perfis/permissões)
+- Permissões por cargo em `app/Support/Permissoes.php`
 - MySQL 8 (ou SQLite para dev)
 
 ## Prazos processuais
@@ -34,6 +34,22 @@ O resultado é uma sugestão: um advogado precisa validar as regras e confirmar 
 
 Ao atualizar uma instalação existente: `php artisan migrate` e `npm install && npm run build`.
 
+## Cargos
+
+| Cargo | Pode |
+|---|---|
+| Administrador | tudo, inclusive usuários, equipes e dados do escritório |
+| Advogado | processos, prazos, calendário forense, modelos e o dia a dia |
+| Secretaria | processos, clientes, atendimentos, agenda e publicações |
+| Estagiário | andamentos, clientes, atendimentos, agenda e publicações |
+| Financeiro | financeiro; o resto só consulta |
+
+Se a instalação não tem nenhum administrador (usuários antigos ficam como advogado):
+
+```bash
+php artisan usuarios:cargo email@escritorio.com admin
+```
+
 ## Instalação
 
 ```bash
@@ -45,8 +61,6 @@ cp .env.example .env
 php artisan key:generate
 
 # 3. banco — configure .env (DB_DATABASE=advoid, etc) e rode
-#    (Spatie) publica a migration de permissões antes do migrate:
-php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"
 php artisan migrate --seed
 
 # 4. front

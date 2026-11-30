@@ -12,6 +12,7 @@
         <div role="status" class="rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('ok') }}</div>
     @endif
 
+    @can('calendario.gerir')
     <form wire:submit="adicionar" class="grid grid-cols-1 gap-4 rounded-xl bg-white p-5 shadow-sm md:grid-cols-4">
         <div class="md:col-span-2">
             <label for="tipo" class="mb-1 block text-sm font-medium text-gray-700">Tipo</label>
@@ -48,6 +49,7 @@
             <button type="submit" class="rounded-lg bg-primary-600 px-6 py-3 text-sm font-bold text-white hover:bg-primary-700">Cadastrar data</button>
         </div>
     </form>
+    @endcan
 
     <div class="relative overflow-x-auto rounded-xl bg-white shadow-sm">
         <table class="min-w-full text-left text-sm">
@@ -70,8 +72,10 @@
                         <td class="px-5 py-3"><div class="text-gray-800">{{ $item->nome }}</div><div class="text-xs text-gray-500">{{ $item->fonte }}</div></td>
                         <td class="px-5 py-3">{{ $item->abrangencia ?: 'Todos' }}</td>
                         <td class="px-5 py-3 text-right">
+                            @can('calendario.gerir')
                             <button wire:click="remover({{ $item->id }})" wire:confirm="Remover esta data? Os próximos cálculos deixam de considerá-la."
                                     class="rounded-lg px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50">Remover</button>
+                            @endcan
                         </td>
                     </tr>
                 @empty

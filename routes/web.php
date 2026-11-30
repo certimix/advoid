@@ -25,7 +25,7 @@ Route::middleware('guest')->group(function () {
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($cred, $request->boolean('remember'))) {
+        if (Auth::attempt($cred + ['ativo' => true], $request->boolean('remember'))) {
             $request->session()->regenerate();
             return redirect()->intended(route('dashboard'));
         }
@@ -90,6 +90,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/equipes/{equipe}/editar', \App\Livewire\Equipes\EquipeForm::class)->name('equipes.edit');
 
     Route::get('/escritorio', \App\Livewire\Escritorio\EscritorioSettings::class)->name('escritorio.settings');
+
+    Route::get('/usuarios', \App\Livewire\Usuarios\UsuarioIndex::class)->name('usuarios.index');
+    Route::get('/minha-conta', \App\Livewire\Conta\MinhaConta::class)->name('conta');
 
     Route::get('/prazos', \App\Livewire\Prazos\CalculadoraPrazos::class)->name('prazos.calculadora');
     Route::get('/prazos/calendario', \App\Livewire\Prazos\CalendarioForenseIndex::class)->name('prazos.calendario');

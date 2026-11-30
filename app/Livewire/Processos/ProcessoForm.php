@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Processos;
 
+use Illuminate\Support\Facades\Gate;
 use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Cliente;
 use App\Models\Processo;
@@ -32,6 +33,11 @@ class ProcessoForm extends Component
     public string $status = 'ativo';
     public ?string $data_distribuicao = null;
     public ?string $observacoes = null;
+
+    public function boot(): void
+    {
+        Gate::authorize('processos.editar');
+    }
 
     public function mount(?Processo $processo = null): void
     {

@@ -4,10 +4,12 @@
             <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Clientes</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">Pessoas físicas e jurídicas do escritório.</p>
         </div>
+        @can('clientes.editar')
         <a href="{{ route('clientes.create') }}" wire:navigate
            class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700">
             + Novo cliente
         </a>
+        @endcan
     </div>
 
     <div class="flex flex-wrap items-center gap-3">

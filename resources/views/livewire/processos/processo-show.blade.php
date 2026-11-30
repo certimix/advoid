@@ -13,14 +13,20 @@
                 {{ $processo->cliente?->nome }} · {{ ucfirst($processo->area) }} · {{ $processo->tribunal }}
             </p>
         </div>
+        @can('processos.editar')
         <a href="{{ route('processos.edit', $processo) }}" wire:navigate class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700">
             Editar
         </a>
+        @endcan
     </div>
 
     <div class="border-b border-gray-200 dark:border-gray-700">
         <nav class="-mb-px flex gap-6">
-            @foreach (['dados' => 'Dados', 'partes' => 'Partes', 'andamentos' => 'Andamentos', 'prazos' => 'Prazos', 'financeiro' => 'Financeiro'] as $valor => $rotulo)
+            @php
+                $abas = ['dados' => 'Dados', 'partes' => 'Partes', 'andamentos' => 'Andamentos', 'prazos' => 'Prazos'];
+                if (auth()->user()->can('financeiro.gerir')) { $abas['financeiro'] = 'Financeiro'; }
+            @endphp
+            @foreach ($abas as $valor => $rotulo)
                 <button wire:click="$set('aba', '{{ $valor }}')"
                         class="border-b-2 px-1 py-3 text-sm font-medium transition
                                {{ $aba === $valor ? 'border-primary-600 text-primary-600' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">
@@ -74,12 +80,15 @@
                             @if ($parte->cpf_cnpj) <span class="ml-2 text-xs text-gray-500">{{ $parte->cpf_cnpj }}</span> @endif
                             @if ($parte->advogado_adverso) <div class="text-xs text-gray-500">Adv. adverso: {{ $parte->advogado_adverso }}</div> @endif
                         </div>
+                        @can('processos.editar')
                         <button wire:click="removerParte({{ $parte->id }})" class="text-xs text-red-500 hover:underline">Remover</button>
+                        @endcan
                     </div>
                 @empty
                     <p class="text-sm text-gray-500">Nenhuma parte cadastrada.</p>
                 @endforelse
 
+                @can('processos.editar')
                 <form wire:submit="addParte" class="grid grid-cols-1 gap-3 border-t border-gray-100 pt-4 md:grid-cols-5 dark:border-gray-700">
                     <select wire:model="parte_tipo" class="rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         <option value="autor">Autor</option>
@@ -91,12 +100,14 @@
                     <input wire:model="parte_cpf_cnpj" placeholder="CPF/CNPJ" class="rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <button class="rounded-lg bg-primary-600 px-3 py-2 text-sm font-medium text-white hover:bg-primary-700">Adicionar</button>
                 </form>
+                @endcan
                 @error('parte_nome') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
             </div>
         @endif
 
         @if ($aba === 'andamentos')
             <div class="space-y-4">
+                @can('andamentos.lancar')
                 <form wire:submit="addMovimentacao" class="grid grid-cols-1 gap-3 md:grid-cols-6">
                     <input type="date" wire:model="mov_data" class="rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <select wire:model="mov_tipo" class="rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
@@ -109,6 +120,7 @@
                     <input wire:model="mov_descricao" placeholder="Descrição do andamento" class="rounded-lg border-gray-300 bg-gray-50 text-sm md:col-span-3 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <button class="rounded-lg bg-primary-600 px-3 py-2 text-sm font-medium text-white hover:bg-primary-700">Lançar</button>
                 </form>
+                @endcan
                 @error('mov_descricao') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
 
                 <ol class="relative space-y-4 border-l border-gray-200 pl-5 dark:border-gray-700">
@@ -133,6 +145,7 @@
                 <a href="{{ route('prazos.calculadora', ['processo' => $processo->id]) }}" wire:navigate
                    class="inline-block rounded-full border border-primary-500 px-4 py-2 text-sm font-bold text-primary-700 hover:bg-primary-50">Calcular prazo processual</a>
 
+                @can('prazos.confirmar')
                 <form wire:submit="addPrazo" class="grid grid-cols-1 gap-3 md:grid-cols-6">
                     <input wire:model="prazo_titulo" placeholder="Título do prazo" class="rounded-lg border-gray-300 bg-gray-50 text-sm md:col-span-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <div>
@@ -150,6 +163,7 @@
                     </select>
                     <button class="rounded-lg bg-primary-600 px-3 py-2 text-sm font-medium text-white hover:bg-primary-700">Adicionar</button>
                 </form>
+                @endcan
                 @error('prazo_titulo') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
                 @error('prazo_data') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
 
@@ -168,7 +182,9 @@
                                 </div>
                             </div>
                             @if ($prazo->status !== 'cumprido')
+                                @can('prazos.confirmar')
                                 <button wire:click="concluirPrazo({{ $prazo->id }})" class="rounded-lg border border-green-500 px-3 py-1 text-xs font-medium text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30">Cumprir</button>
+                                @endcan
                             @else
                                 <span class="text-xs text-green-600">✓ Cumprido</span>
                             @endif

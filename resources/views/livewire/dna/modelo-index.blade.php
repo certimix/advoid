@@ -8,10 +8,12 @@
             <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">DNA Jurídico</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">Blocos e peças que definem o estilo e a argumentação do escritório.</p>
         </div>
+        @can('modelos.editar')
         <a href="{{ route('dna.create') }}" wire:navigate
            class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700">
             + Novo bloco
         </a>
+        @endcan
     </div>
 
     {{-- Abas de categoria --}}
@@ -75,7 +77,9 @@
                 @endif
                 <div class="mt-3 flex items-center justify-end gap-3 border-t border-gray-100 pt-2 dark:border-gray-700">
                     <a href="{{ route('dna.edit', $m) }}" wire:navigate class="text-xs text-primary-600 hover:underline">Editar</a>
+                    @can('modelos.editar')
                     <button wire:click="excluir({{ $m->id }})" wire:confirm="Excluir este bloco?" class="text-xs text-red-500 hover:underline">Excluir</button>
+                    @endcan
                 </div>
             </div>
         @empty

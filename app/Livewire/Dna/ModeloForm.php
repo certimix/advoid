@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Dna;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\ModeloPeca;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -18,6 +19,11 @@ class ModeloForm extends Component
     public string $categoria = 'banco_blocos';
     public string $status = 'ativo';
     public ?string $conteudo = null;
+
+    public function boot(): void
+    {
+        Gate::authorize('modelos.editar');
+    }
 
     public function mount(?ModeloPeca $modelo = null): void
     {

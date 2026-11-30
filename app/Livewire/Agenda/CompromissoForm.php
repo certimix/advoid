@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Agenda;
 
+use Illuminate\Support\Facades\Gate;
 use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Compromisso;
 use App\Models\Processo;
@@ -26,6 +27,11 @@ class CompromissoForm extends Component
     public ?string $local = null;
     public string $status = 'agendado';
     public ?string $observacoes = null;
+
+    public function boot(): void
+    {
+        Gate::authorize('agenda.editar');
+    }
 
     public function mount(?Compromisso $compromisso = null): void
     {

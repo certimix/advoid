@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Prazos;
 
+use Illuminate\Support\Facades\Gate;
 use App\Domain\Prazos\CalculadoraPrazo;
 use App\Domain\Prazos\Calendario;
 use App\Domain\Prazos\MarcoInicial;
@@ -79,6 +80,8 @@ class CalculadoraPrazos extends Component
 
     public function confirmar(): void
     {
+        Gate::authorize('prazos.confirmar');
+
         if ($this->resultado === null) {
             return;
         }

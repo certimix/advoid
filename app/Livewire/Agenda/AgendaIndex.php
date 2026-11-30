@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Agenda;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\Compromisso;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -25,12 +26,16 @@ class AgendaIndex extends Component
 
     public function marcarRealizado(int $id): void
     {
+        Gate::authorize('agenda.editar');
+
         Compromisso::where('escritorio_id', Auth::user()->escritorio_id)
             ->whereKey($id)->update(['status' => 'realizado']);
     }
 
     public function cancelar(int $id): void
     {
+        Gate::authorize('agenda.editar');
+
         Compromisso::where('escritorio_id', Auth::user()->escritorio_id)
             ->whereKey($id)->update(['status' => 'cancelado']);
     }
