@@ -65,6 +65,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/financeiro', \App\Livewire\Financeiro\FinanceiroIndex::class)->name('financeiro.index');
     Route::get('/financeiro/novo', \App\Livewire\Financeiro\LancamentoForm::class)->name('financeiro.create');
     Route::get('/financeiro/{lancamento}/editar', \App\Livewire\Financeiro\LancamentoForm::class)->name('financeiro.edit');
+    Route::get('/financeiro/{lancamento}/recibo', \App\Http\Controllers\Recibo::class)->middleware('can:financeiro.gerir')->name('financeiro.recibo');
 });
 
 Route::middleware('auth')->group(function () {

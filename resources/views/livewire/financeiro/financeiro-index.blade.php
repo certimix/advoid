@@ -71,7 +71,7 @@
     </div>
 
     {{-- Tabela --}}
-    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+    <div class="relative overflow-x-auto rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead class="bg-gray-50 dark:bg-gray-900/50">
                 <tr class="text-left text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
@@ -87,7 +87,7 @@
             <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50">
                 @forelse ($lancamentos as $l)
                     @php
-                        $atrasado = $l->status === 'pendente' && $l->vencimento && $l->vencimento->isPast();
+                        $atrasado = $l->status === 'pendente' && $l->vencimento && $l->vencimento->lt(today());
                         $scores = [
                             'pendente'     => 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300',
                             'pago'         => 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
@@ -120,7 +120,10 @@
                                 {{ $atrasado ? 'Em atraso' : str_replace('_', ' ', ucfirst($l->status)) }}
                             </span>
                         </td>
-                        <td class="px-4 py-3 text-right">
+                        <td class="whitespace-nowrap px-4 py-3 text-right">
+                            @if ($l->tipo === 'receita' && in_array($l->status, ['pago', 'pago_parcial']))
+                                <a href="{{ route('financeiro.recibo', $l) }}" target="_blank" rel="noopener" class="mr-2 text-xs font-medium text-primary-700 hover:underline">Recibo</a>
+                            @endif
                             @if (! in_array($l->status, ['pago', 'cancelado']))
                                 <button wire:click="marcarPago({{ $l->id }})" class="rounded-lg border border-green-500 px-2.5 py-1 text-xs font-medium text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30">Baixar</button>
                             @endif

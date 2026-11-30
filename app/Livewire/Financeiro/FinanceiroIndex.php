@@ -89,10 +89,11 @@ class FinanceiroIndex extends Component
             ->orderBy('vencimento')
             ->paginate(15);
 
-        $resumo = (clone $this->baseQuery());
+        // lançamento cancelado aparece na lista, mas não entra nas somas
+        $resumo = (clone $this->baseQuery())->where('status', '!=', 'cancelado');
         $receitas = (clone $resumo)->where('tipo', 'receita')->sum('valor');
         $despesas = (clone $resumo)->where('tipo', 'despesa')->sum('valor');
-        $pago     = (clone $resumo)->where('status', 'pago')->sum('valor_pago');
+        $pago     = (clone $resumo)->whereIn('status', ['pago', 'pago_parcial'])->sum('valor_pago');
         $atraso   = LancamentoFinanceiro::where('escritorio_id', Auth::user()->escritorio_id)
                         ->whereDate('vencimento', '<', now())->where('status', 'pendente')->count();
 

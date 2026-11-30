@@ -35,6 +35,7 @@
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Vencimento</label>
                 <input type="date" wire:model="vencimento" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                @error('vencimento') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </div>
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Categoria</label>
@@ -47,13 +48,34 @@
             </div>
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
-                <select wire:model="status" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                <select wire:model.live="status" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <option value="pendente">Pendente</option>
                     <option value="pago_parcial">Pago parcial</option>
                     <option value="pago">Pago / Recebido</option>
                     <option value="cancelado">Cancelado</option>
                 </select>
+                @error('status') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </div>
+            @if ($status === 'pago_parcial')
+                <label class="block text-sm font-medium text-gray-700">Valor já pago (R$)
+                    <input type="number" step="0.01" wire:model="valor_pago" class="mt-1 w-full rounded-lg border-gray-300 bg-gray-50 text-sm font-normal">
+                    @error('valor_pago') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+                </label>
+            @endif
+            @unless ($lancamento)
+                <label class="block text-sm font-medium text-gray-700">Quantas parcelas (uma por mês)
+                    <input type="number" min="1" max="120" wire:model.live="parcelas" class="mt-1 w-full rounded-lg border-gray-300 bg-gray-50 text-sm font-normal">
+                    @error('parcelas') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+                </label>
+                @if ($parcelas > 1)
+                    <label class="block text-sm font-medium text-gray-700">O valor informado é
+                        <select wire:model="modo" class="mt-1 w-full rounded-lg border-gray-300 bg-gray-50 text-sm font-normal">
+                            <option value="dividir">o total, dividido entre as parcelas</option>
+                            <option value="repetir">o de cada mês (mensalidade)</option>
+                        </select>
+                    </label>
+                @endif
+            @endunless
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Cliente</label>
                 <select wire:model="cliente_id" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
