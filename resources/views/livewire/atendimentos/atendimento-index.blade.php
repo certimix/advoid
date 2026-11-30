@@ -19,7 +19,7 @@
         ] as $valor => $rotulo)
             <button wire:click="$set('status', '{{ $valor }}')"
                     class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition
-                           {{ $status === $valor ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300' }}">
+                           {{ $status === $valor ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300' }} dark:text-gray-300">
                 {{ $rotulo }}
                 <span class="rounded-full bg-black/10 px-1.5 text-xs">{{ $contadores[$valor] }}</span>
             </button>
@@ -43,7 +43,7 @@
             <option value="consultivo">Consultivo</option>
             <option value="contencioso">Contencioso</option>
         </select>
-        <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600">✕ Limpar filtros</button>
+        <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">✕ Limpar filtros</button>
     </div>
 
     <div class="grid grid-cols-1 gap-3">
@@ -62,7 +62,7 @@
                 <div class="flex items-start justify-between">
                     <div>
                         <div class="font-medium text-gray-900 dark:text-white">{{ $at->assunto }}</div>
-                        <div class="mt-0.5 text-xs text-gray-500">
+                        <div class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                             {{ $at->cliente?->nome ?? 'Sem cliente' }}
                             @if ($at->area) · {{ ucfirst($at->area) }} @endif
                             @if ($at->origem) · {{ ucfirst($at->origem) }} @endif
@@ -73,12 +73,12 @@
                     </span>
                 </div>
                 @if ($at->descricao)
-                    <p class="mt-2 line-clamp-2 text-sm text-gray-600 dark:text-gray-400">{{ $at->descricao }}</p>
+                    <p class="mt-2 line-clamp-2 text-sm text-gray-600 dark:text-gray-400 dark:text-gray-300">{{ $at->descricao }}</p>
                 @endif
                 <div class="mt-2 text-xs text-gray-400">{{ $at->responsavel?->name }} · {{ $at->created_at?->format('d/m/Y') }}</div>
             </a>
         @empty
-            <div class="rounded-xl border border-dashed border-gray-300 p-12 text-center text-sm text-gray-500 dark:border-gray-600">
+            <div class="rounded-xl border border-dashed border-gray-300 p-12 text-center text-sm text-gray-500 dark:border-gray-600 dark:text-gray-400">
                 Nenhum atendimento com esses filtros.
             </div>
         @endforelse

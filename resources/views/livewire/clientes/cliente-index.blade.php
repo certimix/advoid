@@ -25,12 +25,12 @@
             <option value="0">Inativos</option>
             <option value="">Todos</option>
         </select>
-        <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600">✕ Limpar</button>
+        <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">✕ Limpar</button>
     </div>
 
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead class="bg-gray-50 dark:bg-gray-900/50">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 dark:bg-gray-900">
                 <tr class="text-left text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
                     <th class="px-4 py-3">Nome</th>
                     <th class="px-4 py-3">CPF / CNPJ</th>
@@ -39,27 +39,27 @@
                     <th class="px-4 py-3 text-center">Processos</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50">
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 dark:divide-gray-700">
                 @forelse ($clientes as $cliente)
                     <tr wire:key="cli-{{ $cliente->id }}"
                         onclick="window.location='{{ route('clientes.show', $cliente) }}'"
-                        class="cursor-pointer text-sm hover:bg-gray-50 dark:hover:bg-gray-700/40">
+                        class="cursor-pointer text-sm hover:bg-gray-50 dark:hover:bg-gray-700/40 dark:hover:bg-gray-700">
                         <td class="px-4 py-3">
                             <div class="font-medium text-gray-900 dark:text-white">{{ $cliente->nome }}</div>
                             <span class="text-xs text-gray-400">{{ $cliente->tipo === 'juridica' ? 'Pessoa jurídica' : 'Pessoa física' }}</span>
                         </td>
-                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{{ $cliente->cpf_cnpj ?: '—' }}</td>
-                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300">
+                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300 dark:text-gray-200">{{ $cliente->cpf_cnpj ?: '—' }}</td>
+                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300 dark:text-gray-200">
                             <div>{{ $cliente->email ?: '—' }}</div>
                             <div class="text-xs text-gray-400">{{ $cliente->celular ?: $cliente->telefone }}</div>
                         </td>
-                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{{ $cliente->cidade }}{{ $cliente->uf ? '/'.$cliente->uf : '' }}</td>
+                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300 dark:text-gray-200">{{ $cliente->cidade }}{{ $cliente->uf ? '/'.$cliente->uf : '' }}</td>
                         <td class="px-4 py-3 text-center">
-                            <span class="inline-flex min-w-[1.5rem] justify-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">{{ $cliente->processos_count }}</span>
+                            <span class="inline-flex min-w-[1.5rem] justify-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/40 dark:text-primary-300 dark:bg-primary-900/20">{{ $cliente->processos_count }}</span>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-12 text-center text-sm text-gray-500">Nenhum cliente encontrado.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-12 text-center text-sm text-gray-500 dark:text-gray-400">Nenhum cliente encontrado.</td></tr>
                 @endforelse
             </tbody>
         </table>

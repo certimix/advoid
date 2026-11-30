@@ -17,23 +17,23 @@
     {{-- Cards --}}
     <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-            <div class="text-xs text-gray-500">Saldo</div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">Saldo</div>
             <div class="text-lg font-semibold {{ $saldo >= 0 ? 'text-primary-600' : 'text-red-600' }}">R$ {{ number_format($saldo, 2, ',', '.') }}</div>
         </div>
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-            <div class="text-xs text-gray-500">Receitas</div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">Receitas</div>
             <div class="text-lg font-semibold text-green-600">R$ {{ number_format($receitas, 2, ',', '.') }}</div>
         </div>
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-            <div class="text-xs text-gray-500">Despesas</div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">Despesas</div>
             <div class="text-lg font-semibold text-red-600">R$ {{ number_format($despesas, 2, ',', '.') }}</div>
         </div>
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-            <div class="text-xs text-gray-500">Valor pago</div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">Valor pago</div>
             <div class="text-lg font-semibold text-accent-600">R$ {{ number_format($pago, 2, ',', '.') }}</div>
         </div>
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-            <div class="text-xs text-gray-500">Em atraso</div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">Em atraso</div>
             <div class="text-lg font-semibold text-red-600">{{ $atraso }}</div>
         </div>
     </div>
@@ -45,7 +45,7 @@
             'mes_passado'=>'Mês passado','proximos_30'=>'Próximos 30d','vencidos'=>'Vencidos','todos'=>'Todos',
         ] as $p => $r)
             <button wire:click="$set('periodo', '{{ $p }}')"
-                    class="rounded-lg px-3 py-1.5 text-sm font-medium transition {{ $periodo === $p ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300' }}">
+                    class="rounded-lg px-3 py-1.5 text-sm font-medium transition {{ $periodo === $p ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300' }} dark:text-gray-300">
                 {{ $r }}
             </button>
         @endforeach
@@ -67,13 +67,13 @@
             <option value="pago">Pago / Recebido</option>
             <option value="cancelado">Cancelado</option>
         </select>
-        <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600">✕ Limpar</button>
+        <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">✕ Limpar</button>
     </div>
 
     {{-- Tabela --}}
     <div class="relative overflow-x-auto rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead class="bg-gray-50 dark:bg-gray-900/50">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 dark:bg-gray-900">
                 <tr class="text-left text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
                     <th class="px-4 py-3">Tipo</th>
                     <th class="px-4 py-3">Descrição</th>
@@ -84,7 +84,7 @@
                     <th class="px-4 py-3"></th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50">
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 dark:divide-gray-700">
                 @forelse ($lancamentos as $l)
                     @php
                         $atrasado = $l->status === 'pendente' && $l->vencimento && $l->vencimento->lt(today());
@@ -95,9 +95,9 @@
                             'cancelado'    => 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400',
                         ];
                     @endphp
-                    <tr wire:key="l-{{ $l->id }}" class="text-sm hover:bg-gray-50 dark:hover:bg-gray-700/40">
+                    <tr wire:key="l-{{ $l->id }}" class="text-sm hover:bg-gray-50 dark:hover:bg-gray-700/40 dark:hover:bg-gray-700">
                         <td class="px-4 py-3">
-                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full {{ $l->tipo === 'receita' ? 'bg-green-100 text-green-600 dark:bg-green-900/40' : ($l->tipo === 'despesa' ? 'bg-red-100 text-red-600 dark:bg-red-900/40' : 'bg-gray-100 text-gray-600 dark:bg-gray-700') }}">
+                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full {{ $l->tipo === 'receita' ? 'bg-green-100 text-green-600 dark:bg-green-900/40' : ($l->tipo === 'despesa' ? 'bg-red-100 text-red-600 dark:bg-red-900/40' : 'bg-gray-100 text-gray-600 dark:bg-gray-700') }} dark:text-gray-300">
                                 {{ $l->tipo === 'receita' ? '↓' : ($l->tipo === 'despesa' ? '↑' : '↔') }}
                             </span>
                         </td>
@@ -116,13 +116,13 @@
                             R$ {{ number_format($l->valor, 2, ',', '.') }}
                         </td>
                         <td class="px-4 py-3">
-                            <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium {{ $atrasado ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' : ($scores[$l->status] ?? 'bg-gray-100 text-gray-600') }}">
+                            <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium {{ $atrasado ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' : ($scores[$l->status] ?? 'bg-gray-100 text-gray-600') }} dark:text-red-300">
                                 {{ $atrasado ? 'Em atraso' : str_replace('_', ' ', ucfirst($l->status)) }}
                             </span>
                         </td>
                         <td class="whitespace-nowrap px-4 py-3 text-right">
                             @if ($l->tipo === 'receita' && in_array($l->status, ['pago', 'pago_parcial']))
-                                <a href="{{ route('financeiro.recibo', $l) }}" target="_blank" rel="noopener" class="mr-2 text-xs font-medium text-primary-700 hover:underline">Recibo</a>
+                                <a href="{{ route('financeiro.recibo', $l) }}" target="_blank" rel="noopener" class="mr-2 text-xs font-medium text-primary-700 hover:underline dark:text-primary-300">Recibo</a>
                             @endif
                             @if (! in_array($l->status, ['pago', 'cancelado']))
                                 <button wire:click="marcarPago({{ $l->id }})" class="rounded-lg border border-green-500 px-2.5 py-1 text-xs font-medium text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30">Baixar</button>
@@ -130,7 +130,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="px-4 py-12 text-center text-sm text-gray-500">Nenhum lançamento com esses filtros.</td></tr>
+                    <tr><td colspan="7" class="px-4 py-12 text-center text-sm text-gray-500 dark:text-gray-400">Nenhum lançamento com esses filtros.</td></tr>
                 @endforelse
             </tbody>
         </table>

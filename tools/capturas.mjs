@@ -82,6 +82,27 @@ async function medir(pagina) {
     });
 }
 
+/** No tema escuro, painel grande com fundo claro é defeito. */
+async function clarosNoEscuro(pagina) {
+    return pagina.evaluate(() => {
+        if (!document.documentElement.classList.contains('dark')) return ['o tema escuro não foi aplicado'];
+
+        const luz = (cor) => {
+            const n = (String(cor).match(/[\d.]+/g) || []).map(Number);
+            if (n.length < 3 || (n.length > 3 && n[3] === 0)) return 0;
+            return (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / 255;
+        };
+
+        return [...document.querySelectorAll('body *')]
+            .filter((e) => {
+                const r = e.getBoundingClientRect();
+                return r.width * r.height > 30000 && luz(getComputedStyle(e).backgroundColor) > 0.75;
+            })
+            .slice(0, 4)
+            .map((e) => e.tagName.toLowerCase() + '.' + (e.getAttribute('class') || '').slice(0, 60));
+    });
+}
+
 async function entrar(pagina) {
     await pagina.goto(base + '/login', { waitUntil: 'networkidle' });
     await pagina.fill('input[name=email]', 'admin@advoid.test');
@@ -206,18 +227,42 @@ for (const [pasta, viewport, rotulo] of [
     await contexto.close();
 }
 
-// modo escuro: as classes existem no CSS, mas nada liga a classe .dark hoje
+// tema escuro: entra com a escolha já guardada, como faria quem ligou o interruptor
 {
     const contexto = await navegador.newContext({ viewport: { width: 1366, height: 900 }, locale: 'pt-BR' });
+    await contexto.addInitScript(() => window.localStorage.setItem('tema', 'escuro'));
     const pagina = await contexto.newPage();
+    const caixa = vigiar(pagina);
+
     await entrar(pagina);
 
-    for (const tela of ['painel', 'processos', 'processo-ficha', 'agenda', 'financeiro']) {
-        const caminho = telas.find(([nome]) => nome === tela)[1];
+    for (const [tela, caminho] of telas) {
+        caixa.console.length = 0;
         await pagina.goto(base + caminho, { waitUntil: 'networkidle' });
-        await pagina.evaluate(() => document.documentElement.classList.add('dark'));
-        await pagina.waitForTimeout(300);
+
+        for (const culpado of await clarosNoEscuro(pagina)) {
+            anotar(tela, 'escuro', 'fundo claro no tema escuro: ' + culpado);
+        }
+        for (const erro of caixa.console) anotar(tela, 'escuro', 'console: ' + erro);
+
         await pagina.screenshot({ path: `saida/escuro/${tela}.png`, fullPage: true });
+    }
+
+    // o interruptor: apaga, acende e lembra da escolha
+    await pagina.goto(base + '/dashboard', { waitUntil: 'networkidle' });
+    try {
+        await pagina.getByRole('button', { name: /tema claro/i }).click({ timeout: 8000 });
+        await pagina.waitForTimeout(400);
+        if (await pagina.evaluate(() => document.documentElement.classList.contains('dark'))) {
+            anotar('painel', 'interruptor', 'clicou e não voltou para o tema claro');
+        }
+        await pagina.reload({ waitUntil: 'networkidle' });
+        if (await pagina.evaluate(() => document.documentElement.classList.contains('dark'))) {
+            anotar('painel', 'interruptor', 'a escolha não ficou guardada depois de recarregar');
+        }
+        await pagina.screenshot({ path: 'saida/abas/tema-voltou-ao-claro.png', fullPage: true });
+    } catch (e) {
+        anotar('painel', 'interruptor', 'não achei o botão do tema: ' + String(e.message).split('\n')[0]);
     }
 
     await contexto.close();

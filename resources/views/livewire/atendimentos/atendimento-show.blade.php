@@ -8,7 +8,7 @@
 
     <div class="flex items-start justify-between">
         <div>
-            <a href="{{ route('atendimentos.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600">← Atendimentos</a>
+            <a href="{{ route('atendimentos.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">← Atendimentos</a>
             <h1 class="mt-1 text-2xl font-semibold text-gray-900 dark:text-white">{{ $atendimento->assunto }}</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">
                 {{ $atendimento->cliente?->nome ?? 'Sem cliente' }}
@@ -39,7 +39,7 @@
         @if ($atendimento->descricao)
             <div class="mt-6">
                 <dt class="text-xs uppercase tracking-wide text-gray-400">Relato</dt>
-                <dd class="mt-1 whitespace-pre-line text-sm text-gray-700 dark:text-gray-300">{{ $atendimento->descricao }}</dd>
+                <dd class="mt-1 whitespace-pre-line text-sm text-gray-700 dark:text-gray-300 dark:text-gray-200">{{ $atendimento->descricao }}</dd>
             </div>
         @endif
     </div>

@@ -3,19 +3,19 @@
         <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">
             {{ $modelo ? 'Editar bloco / peça' : 'Novo bloco / peça' }}
         </h1>
-        <a href="{{ route('dna.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600">← Voltar</a>
+        <a href="{{ route('dna.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">← Voltar</a>
     </div>
 
     <form wire:submit="save" class="space-y-6 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
         <div>
-            <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Título *</label>
+            <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Título *</label>
             <input type="text" wire:model="titulo" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
             @error('titulo') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
         </div>
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Categoria</label>
+                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Categoria</label>
                 <select wire:model="categoria" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <option value="banco_blocos">Banco de Blocos</option>
                     <option value="esqueleto">Esqueleto do Escritório</option>
@@ -25,7 +25,7 @@
                 </select>
             </div>
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Área</label>
+                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Área</label>
                 <select wire:model="area" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <option value="">—</option>
                     <option value="civel">Cível</option>
@@ -37,11 +37,11 @@
                 </select>
             </div>
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Tipo de peça</label>
+                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Tipo de peça</label>
                 <input type="text" wire:model="tipo_peca" placeholder="Petição inicial, contestação..." class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
             </div>
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
+                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Status</label>
                 <select wire:model="status" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <option value="ativo">Ativo</option>
                     <option value="rascunho">Rascunho</option>
@@ -51,7 +51,7 @@
         </div>
 
         <div>
-            <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Conteúdo</label>
+            <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Conteúdo</label>
             <textarea wire:model="conteudo" rows="16"
                       placeholder="Texto do bloco, esqueleto ou regra. Use @{{cliente}}, @{{parte_contraria}} etc. como marcadores para preencher depois."
                       class="w-full rounded-lg border-gray-300 bg-gray-50 font-mono text-sm leading-relaxed dark:border-gray-600 dark:bg-gray-900 dark:text-white"></textarea>

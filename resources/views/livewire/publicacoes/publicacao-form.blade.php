@@ -3,22 +3,22 @@
         <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">
             {{ $publicacao ? 'Editar publicação' : 'Nova publicação' }}
         </h1>
-        <a href="{{ route('publicacoes.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600">← Voltar</a>
+        <a href="{{ route('publicacoes.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">← Voltar</a>
     </div>
 
     <form wire:submit="save" class="space-y-6 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Data da publicação *</label>
+                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Data da publicação *</label>
                 <input type="date" wire:model="data_publicacao" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                 @error('data_publicacao') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
             </div>
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Diário</label>
+                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Diário</label>
                 <input type="text" wire:model="diario" placeholder="DJe, DOU..." class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
             </div>
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Processo (vincular)</label>
+                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Processo (vincular)</label>
                 <select wire:model="processo_id" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <option value="">Nenhum</option>
                     @foreach ($processos as $p)
@@ -27,19 +27,19 @@
                 </select>
             </div>
             <div>
-                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Nº do processo (texto)</label>
+                <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Nº do processo (texto)</label>
                 <input type="text" wire:model="numero_processo" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
             </div>
         </div>
 
         <div>
-            <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Conteúdo *</label>
+            <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 dark:text-gray-200">Conteúdo *</label>
             <textarea wire:model="conteudo" rows="8" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white"></textarea>
             @error('conteudo') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
         </div>
 
         <label class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-            <input type="checkbox" wire:model="lida" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+            <input type="checkbox" wire:model="lida" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 dark:border-gray-600 dark:text-primary-400">
             Marcar como lida
         </label>
 

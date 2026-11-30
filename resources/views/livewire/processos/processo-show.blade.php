@@ -5,7 +5,7 @@
 
     <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-            <a href="{{ route('processos.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600">← Processos</a>
+            <a href="{{ route('processos.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">← Processos</a>
             <h1 class="mt-1 break-normal text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">
                 {{ $processo->numero_processo ?: 'Processo #'.$processo->id }}
             </h1>
@@ -29,7 +29,7 @@
             @foreach ($abas as $valor => $rotulo)
                 <button wire:click="$set('aba', '{{ $valor }}')"
                         class="whitespace-nowrap border-b-2 px-1 py-3 text-sm font-medium transition
-                               {{ $aba === $valor ? 'border-primary-600 text-primary-600' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">
+                               {{ $aba === $valor ? 'border-primary-600 text-primary-600' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }} dark:text-gray-400 dark:hover:text-gray-200">
                     {{ $rotulo }}
                     @if ($valor === 'partes') <span class="ml-1 text-xs text-gray-400">{{ $processo->partes->count() }}</span> @endif
                     @if ($valor === 'prazos') <span class="ml-1 text-xs text-gray-400">{{ $processo->prazos->where('status','pendente')->count() }}</span> @endif
@@ -65,7 +65,7 @@
             @if ($processo->observacoes)
                 <div class="mt-6">
                     <dt class="text-xs uppercase tracking-wide text-gray-400">Observações</dt>
-                    <dd class="mt-1 whitespace-pre-line text-sm text-gray-700 dark:text-gray-300">{{ $processo->observacoes }}</dd>
+                    <dd class="mt-1 whitespace-pre-line text-sm text-gray-700 dark:text-gray-300 dark:text-gray-200">{{ $processo->observacoes }}</dd>
                 </div>
             @endif
         @endif
@@ -75,17 +75,17 @@
                 @forelse ($processo->partes as $parte)
                     <div wire:key="parte-{{ $parte->id }}" class="flex items-center justify-between rounded-lg border border-gray-100 p-3 dark:border-gray-700">
                         <div>
-                            <span class="inline-flex rounded bg-primary-50 px-2 py-0.5 text-xs font-medium capitalize text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">{{ $parte->tipo }}</span>
+                            <span class="inline-flex rounded bg-primary-50 px-2 py-0.5 text-xs font-medium capitalize text-primary-700 dark:bg-primary-900/40 dark:text-primary-300 dark:bg-primary-900/20">{{ $parte->tipo }}</span>
                             <span class="ml-2 text-sm font-medium text-gray-900 dark:text-white">{{ $parte->nome }}</span>
-                            @if ($parte->cpf_cnpj) <span class="ml-2 text-xs text-gray-500">{{ $parte->cpf_cnpj }}</span> @endif
-                            @if ($parte->advogado_adverso) <div class="text-xs text-gray-500">Adv. adverso: {{ $parte->advogado_adverso }}</div> @endif
+                            @if ($parte->cpf_cnpj) <span class="ml-2 text-xs text-gray-500 dark:text-gray-400">{{ $parte->cpf_cnpj }}</span> @endif
+                            @if ($parte->advogado_adverso) <div class="text-xs text-gray-500 dark:text-gray-400">Adv. adverso: {{ $parte->advogado_adverso }}</div> @endif
                         </div>
                         @can('processos.editar')
                         <button wire:click="removerParte({{ $parte->id }})" class="text-xs text-red-500 hover:underline">Remover</button>
                         @endcan
                     </div>
                 @empty
-                    <p class="text-sm text-gray-500">Nenhuma parte cadastrada.</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Nenhuma parte cadastrada.</p>
                 @endforelse
 
                 @can('processos.editar')
@@ -128,7 +128,7 @@
                     @forelse ($processo->movimentacoes as $mov)
                         <li wire:key="mov-{{ $mov->id }}" class="relative">
                             <span class="absolute -left-[22px] top-1 h-2.5 w-2.5 rounded-full bg-primary-500"></span>
-                            <div class="flex items-center gap-2 text-xs text-gray-500">
+                            <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
                                 <span>{{ $mov->data->format('d/m/Y') }}</span>
                                 <span class="rounded bg-gray-100 px-1.5 capitalize dark:bg-gray-700">{{ $mov->tipo }}</span>
                                 @if ($mov->origem === 'push')
@@ -138,10 +138,10 @@
                                 @endif
                                 <p class="sr-only">Andamento lançado automaticamente: confira nos autos.</p>
                             </div>
-                            <p class="text-sm text-gray-800 dark:text-gray-200">{{ $mov->descricao }}</p>
+                            <p class="text-sm text-gray-800 dark:text-gray-200 dark:text-gray-100">{{ $mov->descricao }}</p>
                         </li>
                     @empty
-                        <li class="text-sm text-gray-500">Nenhum andamento lançado.</li>
+                        <li class="text-sm text-gray-500 dark:text-gray-400">Nenhum andamento lançado.</li>
                     @endforelse
                 </ol>
             </div>
@@ -150,7 +150,7 @@
         @if ($aba === 'prazos')
             <div class="space-y-4">
                 <a href="{{ route('prazos.calculadora', ['processo' => $processo->id]) }}" wire:navigate
-                   class="inline-block rounded-full border border-primary-500 px-4 py-2 text-sm font-bold text-primary-700 hover:bg-primary-50">Calcular prazo processual</a>
+                   class="inline-block rounded-full border border-primary-500 px-4 py-2 text-sm font-bold text-primary-700 hover:bg-primary-50 dark:text-primary-300 dark:hover:bg-primary-900/20">Calcular prazo processual</a>
 
                 @can('prazos.confirmar')
                 <form wire:submit="addPrazo" class="grid grid-cols-1 gap-3 md:grid-cols-6">
@@ -183,7 +183,7 @@
                                     <span class="h-2 w-2 rounded-full {{ $pc[$prazo->prioridade] ?? 'bg-gray-400' }}"></span>
                                     <span class="text-sm font-medium text-gray-900 dark:text-white {{ $prazo->status === 'cumprido' ? 'text-gray-400 line-through' : '' }}">{{ $prazo->titulo }}</span>
                                 </div>
-                                <div class="ml-4 text-xs text-gray-500">
+                                <div class="ml-4 text-xs text-gray-500 dark:text-gray-400">
                                     Prazo: {{ $prazo->data_prazo->format('d/m/Y') }}
                                     @if ($prazo->data_fatal) · <span class="text-red-500">Fatal: {{ $prazo->data_fatal->format('d/m/Y') }}</span> @endif
                                 </div>
@@ -197,7 +197,7 @@
                             @endif
                         </div>
                     @empty
-                        <p class="py-3 text-sm text-gray-500">Nenhum prazo cadastrado.</p>
+                        <p class="py-3 text-sm text-gray-500 dark:text-gray-400">Nenhum prazo cadastrado.</p>
                     @endforelse
                 </div>
             </div>
@@ -218,11 +218,11 @@
             @endphp
             <div class="space-y-4">
                 <div class="grid grid-cols-3 gap-4">
-                    <div class="rounded-lg bg-green-50 p-4 dark:bg-green-900/20">
+                    <div class="rounded-lg bg-green-50 p-4 dark:bg-green-900/20 dark:bg-green-900/30">
                         <div class="text-xs text-green-700 dark:text-green-300">Receitas</div>
                         <div class="text-lg font-semibold text-green-700 dark:text-green-300">R$ {{ number_format($receitas, 2, ',', '.') }}</div>
                     </div>
-                    <div class="rounded-lg bg-red-50 p-4 dark:bg-red-900/20">
+                    <div class="rounded-lg bg-red-50 p-4 dark:bg-red-900/20 dark:bg-red-900/30">
                         <div class="text-xs text-red-700 dark:text-red-300">Despesas</div>
                         <div class="text-lg font-semibold text-red-700 dark:text-red-300">R$ {{ number_format($despesas, 2, ',', '.') }}</div>
                     </div>
@@ -236,14 +236,14 @@
                         <div wire:key="lanc-{{ $lanc->id }}" class="flex items-center justify-between py-3 text-sm">
                             <div>
                                 <span class="font-medium text-gray-900 dark:text-white">{{ $lanc->descricao }}</span>
-                                <div class="text-xs text-gray-500">Venc.: {{ $lanc->vencimento?->format('d/m/Y') ?? '—' }} · {{ ucfirst($lanc->status) }}</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">Venc.: {{ $lanc->vencimento?->format('d/m/Y') ?? '—' }} · {{ ucfirst($lanc->status) }}</div>
                             </div>
                             <span class="font-semibold {{ $lanc->tipo === 'receita' ? 'text-green-600' : 'text-red-600' }}">
                                 {{ $lanc->tipo === 'receita' ? '+' : '-' }} R$ {{ number_format($lanc->valor, 2, ',', '.') }}
                             </span>
                         </div>
                     @empty
-                        <p class="py-3 text-sm text-gray-500">Nenhum lançamento vinculado a este processo.</p>
+                        <p class="py-3 text-sm text-gray-500 dark:text-gray-400">Nenhum lançamento vinculado a este processo.</p>
                     @endforelse
                 </div>
             </div>

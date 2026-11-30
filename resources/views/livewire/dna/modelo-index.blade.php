@@ -24,7 +24,7 @@
         ] as $valor => $rotulo)
             <button wire:click="$set('categoria', '{{ $valor }}')"
                     class="rounded-lg px-3 py-1.5 text-sm font-medium transition
-                           {{ $categoria === $valor ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300' }}">
+                           {{ $categoria === $valor ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300' }} dark:text-gray-300">
                 {{ $rotulo }}
             </button>
         @endforeach
@@ -48,7 +48,7 @@
             <option value="rascunho">Rascunho</option>
             <option value="precisa_revisao">Precisa revisão</option>
         </select>
-        <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600">✕ Limpar</button>
+        <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">✕ Limpar</button>
     </div>
 
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -64,7 +64,7 @@
             @endphp
             <div wire:key="dna-{{ $m->id }}" class="flex flex-col rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
                 <div class="flex items-start justify-between">
-                    <span class="inline-flex rounded bg-primary-50 px-2 py-0.5 text-[10px] font-medium text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">{{ $catrot[$m->categoria] ?? $m->categoria }}</span>
+                    <span class="inline-flex rounded bg-primary-50 px-2 py-0.5 text-[10px] font-medium text-primary-700 dark:bg-primary-900/40 dark:text-primary-300 dark:bg-primary-900/20">{{ $catrot[$m->categoria] ?? $m->categoria }}</span>
                     <span class="inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium {{ $strot[$m->status] ?? 'bg-gray-100 text-gray-600' }}">{{ str_replace('_',' ',$m->status) }}</span>
                 </div>
                 <a href="{{ route('dna.edit', $m) }}" wire:navigate class="mt-2 font-medium text-gray-900 hover:text-primary-600 dark:text-white">{{ $m->titulo }}</a>
@@ -77,10 +77,10 @@
                 @endif
                 <div class="mt-3 flex items-center justify-end gap-3 border-t border-gray-100 pt-2 dark:border-gray-700">
                     @can('documentos.enviar')
-                        <a href="{{ route('documentos.gerar', ['modelo' => $m->id]) }}" wire:navigate class="text-xs font-bold text-primary-600 hover:underline">Usar</a>
+                        <a href="{{ route('documentos.gerar', ['modelo' => $m->id]) }}" wire:navigate class="text-xs font-bold text-primary-600 hover:underline dark:text-primary-400">Usar</a>
                     @endcan
                     @can('modelos.editar')
-                        <a href="{{ route('dna.edit', $m) }}" wire:navigate class="text-xs text-primary-600 hover:underline">Editar</a>
+                        <a href="{{ route('dna.edit', $m) }}" wire:navigate class="text-xs text-primary-600 hover:underline dark:text-primary-400">Editar</a>
                     @endcan
                     @can('modelos.editar')
                     <button wire:click="excluir({{ $m->id }})" wire:confirm="Excluir este bloco?" class="text-xs text-red-500 hover:underline">Excluir</button>
@@ -88,7 +88,7 @@
                 </div>
             </div>
         @empty
-            <div class="col-span-full rounded-xl border border-dashed border-gray-300 p-12 text-center text-sm text-gray-500 dark:border-gray-600">
+            <div class="col-span-full rounded-xl border border-dashed border-gray-300 p-12 text-center text-sm text-gray-500 dark:border-gray-600 dark:text-gray-400">
                 Nenhum bloco/peça cadastrado ainda.
             </div>
         @endforelse

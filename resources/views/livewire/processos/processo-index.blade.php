@@ -38,7 +38,7 @@
         <div class="mt-3 flex items-center gap-3">
             <input type="text" wire:model.live.debounce.400ms="tribunal" placeholder="Tribunal..."
                    class="w-48 rounded-lg border-gray-300 bg-gray-50 text-sm focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
-            <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600">✕ Limpar filtros</button>
+            <button wire:click="limparFiltros" class="text-sm text-gray-500 hover:text-primary-600 dark:text-gray-400">✕ Limpar filtros</button>
         </div>
     </div>
 
@@ -46,7 +46,7 @@
         @foreach (['todos' => 'Todos', 'ativo' => 'Ativos', 'arquivado' => 'Arquivados', 'suspenso' => 'Suspensos'] as $valor => $rotulo)
             <button wire:click="$set('status', '{{ $valor }}')"
                     class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition
-                           {{ $status === $valor ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300' }}">
+                           {{ $status === $valor ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300' }} dark:text-gray-300">
                 <span class="rounded-full bg-black/10 px-1.5 text-xs">{{ $contadores[$valor] }}</span>
                 {{ $rotulo }}
             </button>
@@ -55,7 +55,7 @@
 
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead class="bg-gray-50 dark:bg-gray-900/50">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 dark:bg-gray-900">
                 <tr class="text-left text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
                     <th class="px-4 py-3">Processo / Pasta</th>
                     <th class="px-4 py-3">Cliente</th>
@@ -65,19 +65,19 @@
                     <th class="px-4 py-3">Status</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50">
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50 dark:divide-gray-700">
                 @forelse ($processos as $processo)
                     <tr wire:key="proc-{{ $processo->id }}"
                         onclick="window.location='{{ route('processos.show', $processo) }}'"
-                        class="cursor-pointer text-sm hover:bg-gray-50 dark:hover:bg-gray-700/40">
+                        class="cursor-pointer text-sm hover:bg-gray-50 dark:hover:bg-gray-700/40 dark:hover:bg-gray-700">
                         <td class="px-4 py-3">
                             <div class="font-medium text-gray-900 dark:text-white">{{ $processo->numero_processo ?: '— sem número —' }}</div>
-                            <div class="text-xs text-gray-500">{{ $processo->numero_pasta }}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400">{{ $processo->numero_pasta }}</div>
                         </td>
-                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{{ $processo->cliente?->nome }}</td>
-                        <td class="px-4 py-3 capitalize text-gray-700 dark:text-gray-300">{{ $processo->area }}</td>
-                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{{ $processo->tribunal }}</td>
-                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{{ $processo->advogado?->name }}</td>
+                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300 dark:text-gray-200">{{ $processo->cliente?->nome }}</td>
+                        <td class="px-4 py-3 capitalize text-gray-700 dark:text-gray-300 dark:text-gray-200">{{ $processo->area }}</td>
+                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300 dark:text-gray-200">{{ $processo->tribunal }}</td>
+                        <td class="px-4 py-3 text-gray-700 dark:text-gray-300 dark:text-gray-200">{{ $processo->advogado?->name }}</td>
                         <td class="px-4 py-3">
                             @php
                                 $cores = [
@@ -94,7 +94,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-12 text-center text-sm text-gray-500">
+                        <td colspan="6" class="px-4 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
                             Nenhum processo encontrado. Ajuste os filtros ou crie um novo.
                         </td>
                     </tr>

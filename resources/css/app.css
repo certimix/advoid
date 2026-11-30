@@ -50,6 +50,16 @@ h1 {
     font-weight: 900;
 }
 
+/* No escuro o azul do título precisa clarear para continuar legível */
+.dark h1 {
+    color: #8cc2f2;
+}
+
+/* Campos nativos no escuro: calendário, seleção e barra de rolagem */
+.dark {
+    color-scheme: dark;
+}
+
 /* Régua de prazos: dia que não entra na contagem */
 .dia-fora {
     background: repeating-linear-gradient(45deg, #dce6f1 0 3px, #f8fafc 3px 7px);
