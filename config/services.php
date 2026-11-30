@@ -33,6 +33,17 @@ return [
         'url' => env('DJEN_URL', 'https://comunicaapi.pje.jus.br/api/v1'),
     ],
 
+    // Caixa de e-mail que recebe o push dos tribunais (gratuito, cadastrado no site de cada tribunal)
+    'push' => [
+        'host' => env('PUSH_IMAP_HOST'),
+        'port' => env('PUSH_IMAP_PORT', 993),
+        'encryption' => env('PUSH_IMAP_ENCRYPTION', 'ssl'),
+        'validar_certificado' => env('PUSH_IMAP_VALIDAR_CERTIFICADO', true),
+        'username' => env('PUSH_IMAP_USERNAME'),
+        'password' => env('PUSH_IMAP_PASSWORD'),
+        'pasta' => env('PUSH_IMAP_PASTA', 'INBOX'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

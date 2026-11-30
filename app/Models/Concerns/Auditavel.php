@@ -31,8 +31,8 @@ trait Auditavel
                 if (in_array($campo, ['updated_at', 'created_at', 'remember_token'], true)) {
                     continue;
                 }
-                // senha e textos longos: registra que mudou, sem guardar o conteúdo
-                $alteracoes[$campo] = in_array($campo, ['password', 'conteudo', 'memoria_calculo'], true)
+                // segredos e textos longos: registra que mudou, sem guardar o conteúdo
+                $alteracoes[$campo] = in_array($campo, ['password', 'token_agenda', 'conteudo', 'memoria_calculo'], true)
                     ? null
                     : [$this->resumir($this->getRawOriginal($campo)), $this->resumir($this->getAttributes()[$campo] ?? null)];
             }

@@ -7,6 +7,7 @@ use App\Models\Processo;
 use App\Models\Publicacao;
 use App\Models\User;
 use App\Support\Oab;
+use App\Support\TextoSimples;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
@@ -135,24 +136,13 @@ class Djen
                 'data_disponibilizacao' => $data,
                 'diario' => mb_substr($diario, 0, 255),
                 'numero_processo' => mb_substr((string) ($item['numeroprocessocommascara'] ?? $item['numero_processo'] ?? ''), 0, 255) ?: null,
-                'conteudo' => $this->texto((string) ($item['texto'] ?? '')) ?: '(sem texto)',
+                'conteudo' => TextoSimples::deHtml((string) ($item['texto'] ?? '')) ?: '(sem texto)',
                 'link' => str_starts_with($link, 'https://') && strlen($link) <= 1000 ? $link : null,
                 'lida' => false,
             ]
         );
 
         return $publicacao->wasRecentlyCreated;
-    }
-
-    /** O texto vem às vezes em HTML: fica só o texto, com as quebras de linha. */
-    private function texto(string $html): string
-    {
-        $html = preg_replace('/<(script|style)\b[^>]*>.*?<\/\1>/is', ' ', $html);
-        $html = preg_replace('/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/i', "\n", $html);
-        $texto = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $texto = preg_replace(['/[ \t\x{A0}]+/u', '/ ?\n ?/', '/\n{3,}/'], [' ', "\n", "\n\n"], $texto);
-
-        return trim((string) $texto);
     }
 
     /** @return array<string, Processo> */

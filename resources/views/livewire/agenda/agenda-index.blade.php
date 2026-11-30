@@ -8,7 +8,6 @@
             <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Agenda</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">Audiências, julgamentos, perícias e compromissos do escritório.</p>
         </div>
-        <a href="{{ route('agenda.exportar') }}" class="ml-auto mr-2 text-sm font-bold text-primary-700 hover:underline" title="Arquivo .ics com seus compromissos, prazos e tarefas">Levar para Google ou Outlook</a>
         @can('agenda.editar')
         <a href="{{ route('agenda.create') }}" wire:navigate
            class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700">
@@ -16,6 +15,36 @@
         </a>
         @endcan
     </div>
+
+    <details class="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm dark:border-gray-700 dark:bg-gray-800" @if (session('ok')) open @endif>
+        <summary class="cursor-pointer font-medium text-gray-800 dark:text-gray-200">Ver no Google Agenda, no Outlook ou no celular</summary>
+
+        <div class="mt-3 space-y-3">
+            @if ($token)
+                <div>
+                    <label class="mb-1 block text-xs text-gray-500">Seu link particular. Não repasse: quem tem o link vê seus compromissos, prazos e tarefas.</label>
+                    <input type="text" readonly value="{{ route('agenda.feed', ['token' => $token]) }}" onclick="this.select()"
+                           class="w-full rounded-lg border-gray-300 bg-gray-50 font-mono text-xs dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                </div>
+                <ul class="list-disc space-y-1 pl-5 text-gray-600 dark:text-gray-400">
+                    <li><strong>Google Agenda:</strong> Outras agendas → + → A partir do URL → cole o link.</li>
+                    <li><strong>Outlook:</strong> Adicionar agenda → Assinar da Web → cole o link.</li>
+                    <li><strong>iPhone e Android:</strong> abra o link e aceite assinar a agenda.</li>
+                </ul>
+                <p class="text-xs text-gray-500">Cada um atualiza no ritmo dele; o Google costuma levar horas. Para ver agora, baixe o arquivo.</p>
+            @else
+                <p class="text-gray-600 dark:text-gray-400">Crie um link particular e as duas agendas passam a se atualizar sozinhas.</p>
+            @endif
+
+            <div class="flex flex-wrap items-center gap-3">
+                <button type="button" wire:click="gerarLinkDaAgenda" wire:confirm="{{ $token ? 'Trocar o link derruba o antigo em todos os aparelhos. Continuar?' : 'Criar o link da sua agenda?' }}"
+                        class="rounded-lg bg-primary-600 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-primary-700">
+                    {{ $token ? 'Trocar o link' : 'Criar meu link' }}
+                </button>
+                <a href="{{ route('agenda.exportar') }}" class="text-sm font-medium text-primary-700 hover:underline dark:text-primary-400">Baixar arquivo .ics</a>
+            </div>
+        </div>
+    </details>
 
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         @foreach ([

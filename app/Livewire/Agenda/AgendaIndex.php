@@ -5,6 +5,7 @@ namespace App\Livewire\Agenda;
 use Illuminate\Support\Facades\Gate;
 use App\Models\Compromisso;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -40,6 +41,18 @@ class AgendaIndex extends Component
             ->whereKey($id)->get()->each->update(['status' => 'cancelado']);
     }
 
+    /** Cria o link na primeira vez; chamado de novo, troca o link e derruba o antigo. */
+    public function gerarLinkDaAgenda(): void
+    {
+        $usuario = Auth::user();
+        $novo = $usuario->token_agenda === null;
+        $usuario->update(['token_agenda' => Str::random(48)]);
+
+        session()->flash('ok', $novo
+            ? 'Link da agenda criado. Assine no Google Agenda ou no Outlook.'
+            : 'Link trocado. O link anterior parou de funcionar; assine o novo.');
+    }
+
     public function limparFiltros(): void
     {
         $this->reset(['busca', 'tipo']);
@@ -50,6 +63,7 @@ class AgendaIndex extends Component
     public function render()
     {
         $escritorioId = Auth::user()->escritorio_id;
+        $token = Auth::user()->token_agenda;
 
         [$inicio, $fim] = match ($this->periodo) {
             'hoje'   => [now()->startOfDay(), now()->endOfDay()],
@@ -77,6 +91,6 @@ class AgendaIndex extends Component
             ->groupBy('tipo')
             ->pluck('total', 'tipo');
 
-        return view('livewire.agenda.agenda-index', compact('compromissos', 'contagem'));
+        return view('livewire.agenda.agenda-index', compact('compromissos', 'contagem', 'token'));
     }
 }

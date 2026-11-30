@@ -131,6 +131,12 @@
                             <div class="flex items-center gap-2 text-xs text-gray-500">
                                 <span>{{ $mov->data->format('d/m/Y') }}</span>
                                 <span class="rounded bg-gray-100 px-1.5 capitalize dark:bg-gray-700">{{ $mov->tipo }}</span>
+                                @if ($mov->origem === 'push')
+                                    <span class="rounded bg-teal-100 px-1.5 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300" title="Veio do push do tribunal por e-mail">push do tribunal</span>
+                                @elseif ($mov->origem !== 'manual')
+                                    <span class="rounded bg-teal-100 px-1.5 uppercase text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">{{ $mov->origem }}</span>
+                                @endif
+                                <p class="sr-only">Andamento lançado automaticamente: confira nos autos.</p>
                             </div>
                             <p class="text-sm text-gray-800 dark:text-gray-200">{{ $mov->descricao }}</p>
                         </li>

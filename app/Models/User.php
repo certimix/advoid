@@ -16,10 +16,10 @@ class User extends Authenticatable
 
     protected $fillable = [
         'escritorio_id', 'name', 'email', 'password',
-        'oab', 'telefone', 'cargo', 'ativo',
+        'oab', 'telefone', 'cargo', 'ativo', 'token_agenda',
     ];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'token_agenda'];
 
     protected function casts(): array
     {

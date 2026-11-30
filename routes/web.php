@@ -41,6 +41,12 @@ Route::post('/logout', function (Request $request) {
     return redirect()->route('login');
 })->name('logout')->middleware('auth');
 
+/* Agenda em link secreto: o Google e o Outlook leem sem fazer login */
+Route::get('/agenda/{token}.ics', \App\Http\Controllers\FeedAgenda::class)
+    ->where('token', '[A-Za-z0-9]{20,64}')
+    ->middleware('throttle:60,1')
+    ->name('agenda.feed');
+
 /* Aplicação */
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', Dashboard::class)->name('dashboard');

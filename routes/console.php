@@ -6,6 +6,8 @@ use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 use App\Services\AlertasDiarios;
+use App\Services\AndamentosDoPush;
+use App\Services\CaixaImap;
 use App\Services\Djen;
 use App\Models\Escritorio;
 
@@ -58,6 +60,32 @@ Artisan::command('publicacoes:buscar {--dias=5 : Quantos dias para trás}', func
 
 // antes do resumo das 07:00
 Schedule::command('publicacoes:buscar')->dailyAt('06:30')->withoutOverlapping();
+
+/* Andamentos a partir do push dos tribunais */
+Artisan::command('andamentos:importar {--limite=200 : Máximo de e-mails por rodada}', function (AndamentosDoPush $push) {
+    if (! config('services.push.host')) {
+        $this->warn('Caixa do push não configurada. Preencha PUSH_IMAP_* no .env.');
+
+        return 0;
+    }
+
+    try {
+        $r = $push->importar(app(CaixaImap::class), max(1, (int) $this->option('limite')));
+    } catch (RuntimeException $e) {
+        $this->error($e->getMessage());
+
+        return 1;
+    }
+
+    $this->info("E-mails lidos: {$r['mensagens']}. Andamentos novos: {$r['novos']}. Repetidos: {$r['repetidos']}. Sem processo cadastrado: {$r['sem_processo']}.");
+    foreach ($r['avisos'] as $aviso) {
+        $this->warn($aviso);
+    }
+
+    return 0;
+})->purpose('Lê a caixa do push e lança os andamentos nos processos');
+
+Schedule::command('andamentos:importar')->hourlyAt(10)->withoutOverlapping();
 
 /* Resumo por e-mail de prazos, tarefas e agenda */
 Artisan::command('alertas:prazos {--dias=3 : Antecedência em dias corridos}', function (AlertasDiarios $alertas) {
