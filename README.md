@@ -66,6 +66,11 @@ npm install
 npm run build        # ou: npm run dev
 ```
 
+Para experimentar na sua máquina, sem servidor: deixe `DB_CONNECTION=sqlite`,
+rode `touch database/database.sqlite`, `php artisan migrate --seed` e `php artisan serve`.
+Os agendamentos só rodam sozinhos com o cron do servidor; na mão, chame cada comando
+(`php artisan alertas:prazos`, `publicacoes:buscar`, `andamentos:importar`).
+
 O seeder cria um escritório e um usuário admin:
 
 - **E-mail:** admin@advoid.test
@@ -73,9 +78,36 @@ O seeder cria um escritório e um usuário admin:
 
 > Troque essas credenciais antes de qualquer ambiente real.
 
+## Agenda no Google, no Outlook e no celular
+
+Em `/agenda`, cada pessoa cria um link particular que as duas agendas leem sozinhas
+(Google: Outras agendas → A partir do URL; Outlook: Assinar da Web). O link não pede
+senha, então vale como senha: quem tem o link vê a agenda. Dá para trocar o link a
+qualquer momento, e isso derruba o anterior em todos os aparelhos. O Google atualiza
+no ritmo dele, o que costuma levar horas; para ver na hora, baixe o `.ics`.
+
+## Andamentos automáticos pelo push dos tribunais
+
+Caminho gratuito, direto da fonte: os tribunais mandam por e-mail as movimentações
+dos processos em que o advogado atua (TJMG, TJSP/e-SAJ, TRFs, TREs e outros, cada um
+no seu site, de graça). O sistema lê essa caixa por IMAP e vira andamento no processo.
+
+1. Crie uma caixa de e-mail só para isso, por exemplo `push@seudominio.com.br`.
+2. Cadastre essa caixa no push de cada tribunal onde o escritório atua.
+3. Preencha `PUSH_IMAP_*` no `.env` e rode `php artisan andamentos:importar`.
+
+O agendamento repete isso de hora em hora. A leitura é genérica, porque cada tribunal
+escreve de um jeito: o que não casar com processo cadastrado aparece como aviso no
+comando. **Isto não dispensa a conferência nos autos.**
+
+A API pública do DataJud não serve aqui: a Portaria CNJ 119/2021, art. 4º, §3º, veda
+"a modificação, distribuição, venda ou qualquer tipo de exploração comercial dos dados".
+Captura por provedor pago continua sendo uma opção, se um dia fizer sentido.
+
 ## Para funcionar em produção
 
-- **Agendamentos:** uma linha no cron do servidor liga o resumo diário (7h) e a busca no DJEN (6h30):
+- **Agendamentos:** uma linha no cron do servidor liga o resumo diário (7h), a busca no DJEN (6h30)
+  e a leitura do push (de hora em hora):
   `* * * * * cd /caminho/do/advoid && php artisan schedule:run >> /dev/null 2>&1`
 - **E-mail:** configure `MAIL_*` no `.env`. Teste com `php artisan alertas:prazos`.
 - **Fuso e idioma:** `APP_TIMEZONE=America/Bahia` e `APP_LOCALE=pt_BR`.
@@ -91,9 +123,10 @@ O seeder cria um escritório e um usuário admin:
 | Processos | `/processos` | Busca, filtros, kanban e ficha com partes, andamentos, prazos, tarefas, documentos e financeiro |
 | Clientes | `/clientes` | Cadastro com conferência de CPF e CNPJ |
 | Atendimentos | `/atendimentos` | Entrada de casos, com conversão em processo |
-| Agenda | `/agenda` | Compromissos e arquivo `.ics` para Google ou Outlook |
+| Agenda | `/agenda` | Compromissos, link particular para Google e Outlook e arquivo `.ics` |
 | Prazos | `/prazos` | Calculadora e calendário forense |
 | Publicações | `/publicacoes` | Lançamento manual e busca no DJEN pela OAB |
+| Andamentos | ficha do processo | Lançamento manual e importação do push dos tribunais por e-mail |
 | Tarefas | `/tarefas` | Tarefas com responsável, data e prioridade |
 | Documentos | `/documentos` | Envio, download e geração de peças a partir dos modelos |
 | Modelos | `/dna` | Modelos de peça, contrato e procuração |
@@ -114,8 +147,8 @@ financeiros (+ categorias), documentos, modelos de peça (DNA jurídico) e equip
 
 ## Ainda não tem
 
-Andamentos automáticos dos tribunais (pede um provedor pago: os termos da API pública do DataJud
-não permitem uso comercial), boleto e Pix, assinatura eletrônica, WhatsApp, IA e portal do cliente.
+Boleto e Pix, assinatura eletrônica, WhatsApp, IA e portal do cliente.
+A agenda do Google é só de ida (o sistema publica, não lê de volta).
 
 ---
 
