@@ -30,6 +30,9 @@ class ValidacoesTest extends TestCase
         $this->assertSame('TJBA', NumeroCnj::tribunal('1234567-04.2024.8.05.0001'));
         $this->assertSame('TJSP', NumeroCnj::tribunal('0710802-80.2018.8.26.0100'));
         $this->assertSame('TRT5', NumeroCnj::tribunal('0000012-52.2023.5.05.0031'));
+        // justiça militar estadual existe só em MG, RS e SP
+        $this->assertSame('TJMMG', NumeroCnj::tribunal('00000015320269130001'));
+        $this->assertSame(null, NumeroCnj::tribunal('00000017520269050001'));
     }
 
     public function test_arquivo_de_agenda(): void

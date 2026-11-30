@@ -230,10 +230,12 @@ for (const [pasta, viewport, rotulo] of [
 // tema escuro: entra com a escolha já guardada, como faria quem ligou o interruptor
 {
     const contexto = await navegador.newContext({ viewport: { width: 1366, height: 900 }, locale: 'pt-BR' });
-    await contexto.addInitScript(() => window.localStorage.setItem('tema', 'escuro'));
     const pagina = await contexto.newPage();
     const caixa = vigiar(pagina);
 
+    // liga o tema escuro uma vez, como quem clicou no interruptor
+    await pagina.goto(base + '/login', { waitUntil: 'networkidle' });
+    await pagina.evaluate(() => window.localStorage.setItem('tema', 'escuro'));
     await entrar(pagina);
 
     for (const [tela, caminho] of telas) {

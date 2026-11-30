@@ -66,7 +66,7 @@ final class NumeroCnj
             $j === 6 && $uf !== null => 'TRE-'.$uf,
             $j === 7 => 'STM',
             $j === 8 && $uf !== null => $uf === 'DF' ? 'TJDFT' : 'TJ'.$uf,
-            $j === 9 && $uf !== null => 'TJM'.$uf,
+            $j === 9 && in_array($uf, ['MG', 'RS', 'SP'], true) => 'TJM'.$uf,
             default => null,
         };
     }
