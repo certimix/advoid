@@ -3,10 +3,10 @@
         <div class="rounded-lg bg-green-50 px-4 py-2 text-sm text-green-700 dark:bg-green-900/30 dark:text-green-300">{{ session('ok') }}</div>
     @endif
 
-    <div class="flex items-start justify-between">
-        <div>
+    <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
             <a href="{{ route('processos.index') }}" wire:navigate class="text-sm text-gray-500 hover:text-primary-600">← Processos</a>
-            <h1 class="mt-1 text-2xl font-semibold text-gray-900 dark:text-white">
+            <h1 class="mt-1 break-normal text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">
                 {{ $processo->numero_processo ?: 'Processo #'.$processo->id }}
             </h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -20,15 +20,15 @@
         @endcan
     </div>
 
-    <div class="border-b border-gray-200 dark:border-gray-700">
-        <nav class="-mb-px flex gap-6">
+    <div class="overflow-x-auto border-b border-gray-200 dark:border-gray-700">
+        <nav class="-mb-px flex w-max min-w-full gap-6">
             @php
                 $abas = ['dados' => 'Dados', 'partes' => 'Partes', 'andamentos' => 'Andamentos', 'prazos' => 'Prazos', 'tarefas' => 'Tarefas', 'documentos' => 'Documentos'];
                 if (auth()->user()->can('financeiro.gerir')) { $abas['financeiro'] = 'Financeiro'; }
             @endphp
             @foreach ($abas as $valor => $rotulo)
                 <button wire:click="$set('aba', '{{ $valor }}')"
-                        class="border-b-2 px-1 py-3 text-sm font-medium transition
+                        class="whitespace-nowrap border-b-2 px-1 py-3 text-sm font-medium transition
                                {{ $aba === $valor ? 'border-primary-600 text-primary-600' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">
                     {{ $rotulo }}
                     @if ($valor === 'partes') <span class="ml-1 text-xs text-gray-400">{{ $processo->partes->count() }}</span> @endif

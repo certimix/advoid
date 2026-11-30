@@ -10,7 +10,7 @@
 
     <form wire:submit="save" class="space-y-6 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
         {{-- Logo --}}
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4">
             <div class="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900">
                 @if ($logo)
                     <img src="{{ $logo->temporaryUrl() }}" class="h-full w-full object-contain" alt="prévia">
@@ -22,7 +22,7 @@
             </div>
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Logo do escritório</label>
-                <input type="file" wire:model="logo" accept="image/*" class="text-sm text-gray-600 dark:text-gray-300">
+                <input type="file" wire:model="logo" accept="image/*" class="max-w-full text-sm text-gray-600 dark:text-gray-300">
                 <div wire:loading wire:target="logo" class="text-xs text-gray-400">Enviando...</div>
                 @error('logo') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
                 <p class="mt-1 text-xs text-gray-400">PNG/JPG até 2MB. (Requer <code>php artisan storage:link</code>.)</p>
