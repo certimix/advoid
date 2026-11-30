@@ -104,6 +104,18 @@ A API pública do DataJud não serve aqui: a Portaria CNJ 119/2021, art. 4º, §
 "a modificação, distribuição, venda ou qualquer tipo de exploração comercial dos dados".
 Captura por provedor pago continua sendo uma opção, se um dia fizer sentido.
 
+## Ver as telas sem instalar nada
+
+Em **Actions → capturas → Run workflow**, o GitHub sobe o sistema com os dados de
+exemplo, abre as 30 telas num navegador de verdade (desktop e celular), clica nas
+abas e nos botões e publica no branch `capturas-saida`:
+
+- `saida/relatorio.md` — erro de JavaScript, requisição falhada, rolagem lateral e
+  texto suspeito em cada tela;
+- `saida/desktop`, `saida/celular`, `saida/escuro` e `saida/abas` — as capturas.
+
+Serve para conferir uma mudança de layout sem precisar instalar nada na máquina.
+
 ## Para funcionar em produção
 
 - **Agendamentos:** uma linha no cron do servidor liga o resumo diário (7h), a busca no DJEN (6h30)
