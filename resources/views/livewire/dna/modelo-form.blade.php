@@ -53,7 +53,7 @@
         <div>
             <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Conteúdo</label>
             <textarea wire:model="conteudo" rows="16"
-                      placeholder="Texto do bloco, esqueleto ou regra. Use {{ '{{cliente}}' }}, {{ '{{parte_contraria}}' }} etc. como marcadores para preencher depois."
+                      placeholder="Texto do bloco, esqueleto ou regra. Use @{{cliente}}, @{{parte_contraria}} etc. como marcadores para preencher depois."
                       class="w-full rounded-lg border-gray-300 bg-gray-50 font-mono text-sm leading-relaxed dark:border-gray-600 dark:bg-gray-900 dark:text-white"></textarea>
             <p class="mt-1 text-xs text-gray-400">Editor de texto simples por enquanto — dá pra evoluir para rich text (negrito, listas) depois.</p>
         </div>
