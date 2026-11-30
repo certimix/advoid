@@ -22,7 +22,6 @@ class AuditoriaIndex extends Component
     #[Url]
     public string $tipo = '';
 
-    #[Url(as: 'q')]
     public string $busca = '';
 
     public function boot(): void

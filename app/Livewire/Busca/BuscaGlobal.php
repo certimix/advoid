@@ -9,14 +9,19 @@ use App\Models\Processo;
 use App\Models\Tarefa;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Url;
 use Livewire\Component;
 
 #[Layout('layouts.app')]
 class BuscaGlobal extends Component
 {
-    #[Url]
     public string $q = '';
+
+    // lido direto da requisição: o #[Url] trata um número longo como JSON e estraga o nº CNJ colado só com dígitos
+    public function mount(): void
+    {
+        $q = request()->query('q');
+        $this->q = is_string($q) ? $q : '';
+    }
 
     public function render()
     {
