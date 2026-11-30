@@ -31,7 +31,7 @@ Route::middleware('guest')->group(function () {
         }
 
         return back()->withErrors(['email' => 'Credenciais inválidas.'])->onlyInput('email');
-    });
+    })->middleware('throttle:5,1');
 });
 
 Route::post('/logout', function (Request $request) {
@@ -90,4 +90,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/equipes/{equipe}/editar', \App\Livewire\Equipes\EquipeForm::class)->name('equipes.edit');
 
     Route::get('/escritorio', \App\Livewire\Escritorio\EscritorioSettings::class)->name('escritorio.settings');
+
+    Route::get('/prazos', \App\Livewire\Prazos\CalculadoraPrazos::class)->name('prazos.calculadora');
+    Route::get('/prazos/calendario', \App\Livewire\Prazos\CalendarioForenseIndex::class)->name('prazos.calendario');
 });

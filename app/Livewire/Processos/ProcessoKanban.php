@@ -17,7 +17,13 @@ class ProcessoKanban extends Component
 
     public function mover($processoId, $faseId = null): void
     {
-        Processo::where('escritorio_id', Auth::user()->escritorio_id)
+        $eid = Auth::user()->escritorio_id;
+
+        if ($faseId) {
+            abort_unless(FaseProcesso::where('escritorio_id', $eid)->whereKey($faseId)->exists(), 403);
+        }
+
+        Processo::where('escritorio_id', $eid)
             ->whereKey($processoId)
             ->update(['fase_id' => $faseId ?: null]);
     }

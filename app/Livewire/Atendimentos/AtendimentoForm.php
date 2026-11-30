@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Atendimentos;
 
+use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Atendimento;
 use App\Models\Cliente;
 use App\Models\User;
@@ -12,6 +13,8 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class AtendimentoForm extends Component
 {
+    use ValidaDoEscritorio;
+
     public ?Atendimento $atendimento = null;
 
     public ?int $cliente_id = null;
@@ -39,8 +42,8 @@ class AtendimentoForm extends Component
     protected function rules(): array
     {
         return [
-            'cliente_id'     => ['nullable', 'exists:clientes,id'],
-            'responsavel_id' => ['nullable', 'exists:users,id'],
+            'cliente_id'     => ['nullable', $this->doEscritorio('clientes')],
+            'responsavel_id' => ['nullable', $this->doEscritorio('users')],
             'assunto'        => ['required', 'string', 'max:255'],
             'area'           => ['nullable', 'string', 'max:255'],
             'tipo'           => ['nullable', 'string', 'max:255'],

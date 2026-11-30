@@ -1,27 +1,33 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/dm-sans/opsz.css';
 @custom-variant dark (&:where(.dark, .dark *));
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
 @theme {
-    /* Advoid — azul institucional */
-    --color-primary-50: #eff6ff;
-    --color-primary-100: #dbeafe;
-    --color-primary-200: #bfdbfe;
-    --color-primary-300: #93c5fd;
-    --color-primary-400: #60a5fa;
-    --color-primary-500: #3b82f6;
-    --color-primary-600: #2563eb;
-    --color-primary-700: #1d4ed8;
-    --color-primary-800: #1e40af;
-    --color-primary-900: #1e3a8a;
-    --color-primary-950: #172554;
+    /* Zenydesk O.S — azul */
+    --color-primary-50: #ebf3fc;
+    --color-primary-100: #d9eafa;
+    --color-primary-200: #c7def5;
+    --color-primary-300: #9cc6ef;
+    --color-primary-400: #5ba3e6;
+    --color-primary-500: #0f7ade;
+    --color-primary-600: #0b66bd;
+    --color-primary-700: #0b5aa6;
+    --color-primary-800: #0a4a88;
+    --color-primary-900: #0b3d6e;
+    --color-primary-950: #082746;
+
+    /* Zenydesk O.S — fundo, ação positiva e destaque de vencimento */
+    --color-fundo: #eef5fb;
+    --color-lima: #8ec541;
+    --color-vence: #f9d53e;
 
     /* Advoid — accent teal (financeiro/sucesso) */
     --color-accent-50: #f0fdfa;
@@ -38,15 +44,13 @@
 
 [x-cloak] { display: none !important; }
 
-@theme {
-    /* Serifa de "display" — gravidade de escritório jurídico */
-    --font-serif: Georgia, 'Times New Roman', Times, serif;
+/* Títulos de página. Fora de camada para valer sobre as classes de cor das telas. */
+h1 {
+    color: #2f88dc;
+    font-weight: 900;
 }
 
-@layer base {
-    /* Títulos de página em serifa, sem precisar editar cada tela */
-    h1 {
-        font-family: var(--font-serif);
-        letter-spacing: -0.015em;
-    }
+/* Régua de prazos: dia que não entra na contagem */
+.dia-fora {
+    background: repeating-linear-gradient(45deg, #dce6f1 0 3px, #f8fafc 3px 7px);
 }

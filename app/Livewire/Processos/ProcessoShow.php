@@ -87,6 +87,7 @@ class ProcessoShow extends Component
             'prazo_titulo' => ['required', 'string', 'max:255'],
             'prazo_data'   => ['required', 'date'],
             'prazo_fatal'  => ['nullable', 'date'],
+            'prazo_prioridade' => ['required', 'in:baixa,media,alta'],
         ]);
 
         $this->processo->prazos()->create([

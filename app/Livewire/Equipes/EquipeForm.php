@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Equipes;
 
+use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Equipe;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +12,8 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class EquipeForm extends Component
 {
+    use ValidaDoEscritorio;
+
     public ?Equipe $equipe = null;
 
     public string $nome = '';
@@ -34,7 +37,7 @@ class EquipeForm extends Component
             'nome'      => ['required', 'string', 'max:255'],
             'descricao' => ['nullable', 'string'],
             'membros'   => ['array'],
-            'membros.*' => ['exists:users,id'],
+            'membros.*' => [$this->doEscritorio('users')],
         ];
     }
 

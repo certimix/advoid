@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Processos;
 
+use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Cliente;
 use App\Models\Processo;
 use App\Models\User;
@@ -12,6 +13,8 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class ProcessoForm extends Component
 {
+    use ValidaDoEscritorio;
+
     public ?Processo $processo = null;
 
     public ?int $cliente_id = null;
@@ -47,8 +50,8 @@ class ProcessoForm extends Component
     protected function rules(): array
     {
         return [
-            'cliente_id'        => ['required', 'exists:clientes,id'],
-            'advogado_id'       => ['nullable', 'exists:users,id'],
+            'cliente_id'        => ['required', $this->doEscritorio('clientes')],
+            'advogado_id'       => ['nullable', $this->doEscritorio('users')],
             'numero_processo'   => ['nullable', 'string', 'max:255'],
             'numero_pasta'      => ['nullable', 'string', 'max:255'],
             'tipo_acao'         => ['nullable', 'string', 'max:255'],

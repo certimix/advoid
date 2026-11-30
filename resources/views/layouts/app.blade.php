@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="h-full bg-[#f6f6f4] text-gray-900 antialiased">
+<body class="h-full bg-fundo text-gray-900 antialiased">
 @php
     $nav = [
         ['dashboard', 'Painel', 'M2.25 12 12 3l9.75 9M4.5 10.5V20a1 1 0 0 0 1 1h4v-6h5v6h4a1 1 0 0 0 1-1v-9.5'],
@@ -16,6 +16,7 @@
         ['processos.kanban', 'Kanban', 'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z'],
         ['clientes.index', 'Clientes', 'M15 19.5a6 6 0 0 0-12 0M9 11.25a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17.25 19.5a5 5 0 0 0-3-4.58M15.75 11a2.5 2.5 0 1 0 0-5'],
         ['atendimentos.index', 'Atendimentos', 'M4.5 5.25h15a1.5 1.5 0 0 1 1.5 1.5v8.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 3.75V6.75a1.5 1.5 0 0 1 1.5-1.5Z'],
+        ['prazos.calculadora', 'Prazos', 'M12 6.75V12l3.75 2.25M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'],
         ['agenda.index', 'Agenda', 'M6.75 3v2.25M17.25 3v2.25M3.75 8.25h16.5M4.5 6h15a1.5 1.5 0 0 1 1.5 1.5V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5V7.5A1.5 1.5 0 0 1 4.5 6Z'],
         ['financeiro.index', 'Financeiro', 'M3 6.75h18v10.5H3zM12 14.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z'],
         ['dna.index', 'DNA Jurídico', 'M6 3.75h8.25L18 7.5v12.75a.75.75 0 0 1-.75.75H6a.75.75 0 0 1-.75-.75V4.5A.75.75 0 0 1 6 3.75ZM13.5 3.75V7.5H18M8.25 12h7.5M8.25 15.75h7.5'],
@@ -39,7 +40,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75v15.5M8.5 19.25h7M5 7h14M12 7 5 7m0 0-2.4 5.2a2.4 2.4 0 0 0 4.8 0L5 7Zm14 0-2.4 5.2a2.4 2.4 0 0 0 4.8 0L19 7Z" />
                     </svg>
                 </span>
-                <span class="font-serif text-2xl font-semibold tracking-tight text-gray-900">Advoid</span>
+                <span class="text-2xl font-black tracking-tight text-[#2c3e50]">Advoid</span>
             </div>
 
             <nav class="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">

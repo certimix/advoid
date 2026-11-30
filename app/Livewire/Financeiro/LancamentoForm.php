@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Financeiro;
 
+use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\CategoriaFinanceira;
 use App\Models\Cliente;
 use App\Models\LancamentoFinanceiro;
@@ -13,6 +14,8 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class LancamentoForm extends Component
 {
+    use ValidaDoEscritorio;
+
     public ?LancamentoFinanceiro $lancamento = null;
 
     public string $tipo = 'receita';
@@ -48,9 +51,9 @@ class LancamentoForm extends Component
             'descricao'       => ['required', 'string', 'max:255'],
             'valor'           => ['required', 'numeric', 'min:0'],
             'vencimento'      => ['nullable', 'date'],
-            'categoria_id'    => ['nullable', 'exists:categorias_financeiras,id'],
-            'cliente_id'      => ['nullable', 'exists:clientes,id'],
-            'processo_id'     => ['nullable', 'exists:processos,id'],
+            'categoria_id'    => ['nullable', $this->doEscritorio('categorias_financeiras')],
+            'cliente_id'      => ['nullable', $this->doEscritorio('clientes')],
+            'processo_id'     => ['nullable', $this->doEscritorio('processos')],
             'status'          => ['required', 'string'],
             'forma_pagamento' => ['nullable', 'string', 'max:255'],
             'observacoes'     => ['nullable', 'string'],

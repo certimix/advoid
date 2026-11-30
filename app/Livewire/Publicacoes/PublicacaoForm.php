@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Publicacoes;
 
+use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Processo;
 use App\Models\Publicacao;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +12,8 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class PublicacaoForm extends Component
 {
+    use ValidaDoEscritorio;
+
     public ?Publicacao $publicacao = null;
 
     public ?int $processo_id = null;
@@ -35,7 +38,7 @@ class PublicacaoForm extends Component
     protected function rules(): array
     {
         return [
-            'processo_id'     => ['nullable', 'exists:processos,id'],
+            'processo_id'     => ['nullable', $this->doEscritorio('processos')],
             'data_publicacao' => ['required', 'date'],
             'diario'          => ['nullable', 'string', 'max:255'],
             'numero_processo' => ['nullable', 'string', 'max:255'],

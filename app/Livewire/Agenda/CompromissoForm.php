@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Agenda;
 
+use App\Livewire\Concerns\ValidaDoEscritorio;
 use App\Models\Compromisso;
 use App\Models\Processo;
 use App\Models\User;
@@ -12,6 +13,8 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class CompromissoForm extends Component
 {
+    use ValidaDoEscritorio;
+
     public ?Compromisso $compromisso = null;
 
     public ?int $processo_id = null;
@@ -43,8 +46,8 @@ class CompromissoForm extends Component
     protected function rules(): array
     {
         return [
-            'processo_id'    => ['nullable', 'exists:processos,id'],
-            'responsavel_id' => ['nullable', 'exists:users,id'],
+            'processo_id'    => ['nullable', $this->doEscritorio('processos')],
+            'responsavel_id' => ['nullable', $this->doEscritorio('users')],
             'titulo'         => ['required', 'string', 'max:255'],
             'tipo'           => ['required', 'string'],
             'inicio'         => ['required', 'date'],

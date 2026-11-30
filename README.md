@@ -13,6 +13,27 @@ DNA de peças, Documentos e Equipes.
 - Spatie Laravel Permission (perfis/permissões)
 - MySQL 8 (ou SQLite para dev)
 
+## Prazos processuais
+
+Tela em `/prazos`; datas do tribunal em `/prazos/calendario`. A conta fica em
+`app/Domain/Prazos` (PHP puro, sem Laravel) e pode ser testada sem Composer nem banco:
+
+```bash
+php tests/standalone/prazos.php
+```
+
+- **Cobre:** dias úteis do CPC (arts. 219, 220 e 224), Juizados e CLT.
+- **Não cobre:** prazos penais, prescrição e decadência, intimação eletrônica tácita,
+  Domicílio Judicial Eletrônico e prazo em dobro (informe os dias já dobrados).
+- **Aplicados sozinhos:** fins de semana, feriados nacionais e recesso de 20/12 a 20/01.
+- **Cadastrados pelo escritório:** feriados locais, Carnaval, Sexta-feira Santa,
+  Corpus Christi, suspensões e indisponibilidades, sempre com a fonte.
+- **Na dúvida**, a conta fica com a data mais cedo e avisa.
+
+O resultado é uma sugestão: um advogado precisa validar as regras e confirmar cada prazo.
+
+Ao atualizar uma instalação existente: `php artisan migrate` e `npm install && npm run build`.
+
 ## Instalação
 
 ```bash

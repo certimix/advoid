@@ -130,6 +130,9 @@
 
         @if ($aba === 'prazos')
             <div class="space-y-4">
+                <a href="{{ route('prazos.calculadora', ['processo' => $processo->id]) }}" wire:navigate
+                   class="inline-block rounded-full border border-primary-500 px-4 py-2 text-sm font-bold text-primary-700 hover:bg-primary-50">Calcular prazo processual</a>
+
                 <form wire:submit="addPrazo" class="grid grid-cols-1 gap-3 md:grid-cols-6">
                     <input wire:model="prazo_titulo" placeholder="Título do prazo" class="rounded-lg border-gray-300 bg-gray-50 text-sm md:col-span-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     <div>
