@@ -76,7 +76,12 @@
                     <p class="mt-2 line-clamp-3 flex-1 text-xs text-gray-500 dark:text-gray-400">{{ \Illuminate\Support\Str::limit(strip_tags($m->conteudo), 160) }}</p>
                 @endif
                 <div class="mt-3 flex items-center justify-end gap-3 border-t border-gray-100 pt-2 dark:border-gray-700">
-                    <a href="{{ route('dna.edit', $m) }}" wire:navigate class="text-xs text-primary-600 hover:underline">Editar</a>
+                    @can('documentos.enviar')
+                        <a href="{{ route('documentos.gerar', ['modelo' => $m->id]) }}" wire:navigate class="text-xs font-bold text-primary-600 hover:underline">Usar</a>
+                    @endcan
+                    @can('modelos.editar')
+                        <a href="{{ route('dna.edit', $m) }}" wire:navigate class="text-xs text-primary-600 hover:underline">Editar</a>
+                    @endcan
                     @can('modelos.editar')
                     <button wire:click="excluir({{ $m->id }})" wire:confirm="Excluir este bloco?" class="text-xs text-red-500 hover:underline">Excluir</button>
                     @endcan

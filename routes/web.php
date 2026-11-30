@@ -95,6 +95,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/tarefas', \App\Livewire\Tarefas\TarefaPainel::class)->name('tarefas.index');
 
     Route::get('/documentos', \App\Livewire\Documentos\DocumentoPainel::class)->name('documentos.index');
+    Route::get('/documentos/gerar', \App\Livewire\Documentos\GerarDocumento::class)->name('documentos.gerar');
     Route::get('/documentos/{documento}/baixar', \App\Http\Controllers\BaixarDocumento::class)->name('documentos.baixar');
 
     Route::get('/minha-conta', \App\Livewire\Conta\MinhaConta::class)->name('conta');

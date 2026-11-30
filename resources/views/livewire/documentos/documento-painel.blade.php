@@ -1,9 +1,18 @@
 <div class="space-y-5">
     @if ($solto)
-        <div>
-            <h1 class="text-3xl">Documentos</h1>
-            <p class="text-sm text-gray-600">Arquivos do escritório, por processo e cliente.</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h1 class="text-3xl">Documentos</h1>
+                <p class="text-sm text-gray-600">Arquivos do escritório, por processo e cliente.</p>
+            </div>
+            @can('documentos.enviar')
+                <a href="{{ route('documentos.gerar') }}" wire:navigate class="rounded-lg border border-primary-500 px-4 py-2.5 text-sm font-bold text-primary-700 hover:bg-primary-50">Gerar a partir de modelo</a>
+            @endcan
         </div>
+    @else
+        @can('documentos.enviar')
+            <a href="{{ route('documentos.gerar', array_filter(['processo' => $processoId, 'cliente' => $clienteId])) }}" wire:navigate class="inline-block text-sm font-bold text-primary-700 hover:underline">Gerar a partir de modelo</a>
+        @endcan
     @endif
 
     @if (session('documento_ok'))

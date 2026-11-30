@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Livewire\Documentos\DocumentoPainel;
+use App\Livewire\Documentos\GerarDocumento;
 use App\Models\Documento;
+use App\Models\ModeloPeca;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -92,5 +94,49 @@ class DocumentosTest extends TestCase
             ->assertForbidden();
 
         $this->assertDatabaseCount('documentos', 2);
+    }
+
+    public function test_gera_documento_do_modelo_com_os_dados_do_processo(): void
+    {
+        Storage::fake('local');
+        $escritorio = $this->escritorio('Lima Advocacia');
+        $usuario = $this->usuario($escritorio, 'advogado', ['name' => 'Dra. Ana']);
+        $cliente = $this->cliente($escritorio, 'Maria da Silva');
+        $processo = $this->processo($escritorio, ['cliente_id' => $cliente->id, 'advogado_id' => $usuario->id, 'valor_causa' => 1200]);
+        $processo->partes()->create(['tipo' => 'reu', 'nome' => 'Empresa Ré']);
+        $modelo = ModeloPeca::create([
+            'escritorio_id' => $escritorio->id, 'titulo' => 'Procuração',
+            'conteudo' => '{{cliente}} contra {{parte_contraria}}, {{valor_causa_extenso}}, por {{advogado}} da {{escritorio}}. RG {{cliente_rg}}',
+        ]);
+
+        Livewire::actingAs($usuario)->test(GerarDocumento::class)
+            ->set('modelo_id', $modelo->id)
+            ->set('processo_id', $processo->id)
+            ->call('preencher')
+            ->assertHasNoErrors()
+            ->assertSet('texto', 'Maria da Silva contra Empresa Ré, mil e duzentos reais, por Dra. Ana da Lima Advocacia. RG {{cliente_rg}}')
+            ->assertSee('RG do cliente')
+            ->call('baixar')
+            ->assertFileDownloaded('Procuração - Maria da Silva.docx')
+            ->call('guardar')
+            ->assertHasNoErrors();
+
+        $documento = Documento::sole();
+        $this->assertSame($cliente->id, $documento->cliente_id);
+        $this->assertSame($processo->id, $documento->processo_id);
+        Storage::disk('local')->assertExists($documento->arquivo_path);
+        $this->actingAs($usuario)->get(route('dna.index'))->assertOk();
+    }
+
+    public function test_nao_usa_modelo_de_outro_escritorio(): void
+    {
+        $usuario = $this->usuario($this->escritorio('A'));
+        $alheio = ModeloPeca::create(['escritorio_id' => $this->escritorio('B')->id, 'titulo' => 'Segredo', 'conteudo' => 'x']);
+
+        Livewire::actingAs($usuario)->test(GerarDocumento::class)
+            ->set('modelo_id', $alheio->id)
+            ->call('preencher')
+            ->assertHasErrors('modelo_id')
+            ->assertSet('texto', '');
     }
 }
