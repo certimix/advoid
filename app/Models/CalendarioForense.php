@@ -4,11 +4,14 @@ namespace App\Models;
 
 use App\Domain\Prazos\Ocorrencia;
 use App\Domain\Prazos\TipoOcorrencia;
+use App\Models\Concerns\Auditavel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CalendarioForense extends Model
 {
+    use Auditavel;
+
     protected $table = 'calendario_forense';
 
     protected $fillable = [

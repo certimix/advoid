@@ -102,6 +102,7 @@
                 </form>
                 @endcan
                 @error('parte_nome') <span class="text-xs text-red-500">{{ $message }}</span> @enderror
+                @error('parte_cpf_cnpj') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </div>
         @endif
 

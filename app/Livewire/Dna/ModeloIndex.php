@@ -38,7 +38,7 @@ class ModeloIndex extends Component
     {
         Gate::authorize('modelos.editar');
 
-        ModeloPeca::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->delete();
+        ModeloPeca::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->get()->each->delete();
     }
 
     public function limparFiltros(): void

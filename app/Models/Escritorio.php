@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditavel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Escritorio extends Model
 {
+    use Auditavel;
+
     protected $table = 'escritorios';
 
     protected $fillable = [

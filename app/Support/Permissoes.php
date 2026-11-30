@@ -19,6 +19,7 @@ final class Permissoes
     private const REGRAS = [
         'escritorio.gerir' => ['admin'],
         'usuarios.gerir' => ['admin'],
+        'auditoria.ver' => ['admin'],
         'equipes.gerir' => ['admin'],
         'financeiro.gerir' => ['admin', 'financeiro'],
         'processos.editar' => ['admin', 'advogado', 'secretaria'],

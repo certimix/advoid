@@ -25,10 +25,11 @@
         ['documentos.index', 'Documentos', 'M3.75 9.75V6a1.5 1.5 0 0 1 1.5-1.5h4.5l1.5 2.25h7.5a1.5 1.5 0 0 1 1.5 1.5v1.5M3.75 9.75h16.5v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5Z'],
         ['publicacoes.index', 'Publicações', 'M15 17.25a3 3 0 0 1-6 0M18 9A6 6 0 0 0 6 9c0 4.5-2.25 5.25-2.25 5.25h16.5S18 13.5 18 9Z'],
         ['usuarios.index', 'Usuários', 'M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0'],
+        ['auditoria.index', 'Histórico', 'M12 6.75V12l3 1.5M3.75 12a8.25 8.25 0 1 0 2.4-5.82M3.75 3.75v3h3'],
         ['equipes.index', 'Equipes', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19.5a6 6 0 0 1 12 0M16.5 11.25a2.5 2.5 0 1 0 0-5M16.5 13.5a5 5 0 0 1 4.5 2.78'],
     ];
     // itens que só aparecem para quem tem a permissão
-    $exige = ['relatorios.index' => 'relatorios.ver', 'financeiro.index' => 'financeiro.gerir', 'usuarios.index' => 'usuarios.gerir', 'equipes.index' => 'equipes.gerir'];
+    $exige = ['auditoria.index' => 'auditoria.ver', 'relatorios.index' => 'relatorios.ver', 'financeiro.index' => 'financeiro.gerir', 'usuarios.index' => 'usuarios.gerir', 'equipes.index' => 'equipes.gerir'];
     $nav = array_filter($nav, fn ($item) => ! isset($exige[$item[0]]) || auth()->user()?->can($exige[$item[0]]));
     $ativo = fn ($rota) => request()->routeIs(explode('.', $rota)[0] . '*');
 @endphp
@@ -92,6 +93,12 @@
             </header>
 
             <main class="mx-auto max-w-7xl px-4 py-8">
+                @unless (request()->routeIs('busca'))
+                    <form method="GET" action="{{ route('busca') }}" role="search" class="mb-6 flex justify-end">
+                        <input type="search" name="q" aria-label="Buscar em todo o sistema" placeholder="Buscar processo, cliente, documento..."
+                               class="w-full rounded-full border border-gray-300 bg-white px-4 py-2 text-sm md:max-w-sm">
+                    </form>
+                @endunless
                 {{ $slot }}
             </main>
         </div>

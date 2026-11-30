@@ -59,7 +59,7 @@ class CalendarioForenseIndex extends Component
     {
         Gate::authorize('calendario.gerir');
 
-        CalendarioForense::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->delete();
+        CalendarioForense::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->get()->each->delete();
     }
 
     public function render()

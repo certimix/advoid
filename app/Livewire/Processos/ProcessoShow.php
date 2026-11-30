@@ -4,6 +4,7 @@ namespace App\Livewire\Processos;
 
 use Illuminate\Support\Facades\Gate;
 use App\Models\Processo;
+use App\Support\CpfCnpj;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -42,6 +43,7 @@ class ProcessoShow extends Component
         $this->validate([
             'parte_nome' => ['required', 'string', 'max:255'],
             'parte_tipo' => ['required', 'string'],
+            'parte_cpf_cnpj' => ['nullable', 'string', 'max:18', fn (string $campo, mixed $valor, \Closure $falhar) => CpfCnpj::valido($valor) ?: $falhar('CPF ou CNPJ inválido.')],
         ]);
 
         $this->processo->partes()->create([
@@ -60,7 +62,7 @@ class ProcessoShow extends Component
     {
         Gate::authorize('processos.editar');
 
-        $this->processo->partes()->whereKey($id)->delete();
+        $this->processo->partes()->whereKey($id)->get()->each->delete();
         $this->processo->refresh();
     }
 
@@ -118,7 +120,7 @@ class ProcessoShow extends Component
     {
         Gate::authorize('prazos.confirmar');
 
-        $this->processo->prazos()->whereKey($id)->update([
+        $this->processo->prazos()->whereKey($id)->get()->each->update([
             'status'       => 'cumprido',
             'concluido_em' => now(),
         ]);

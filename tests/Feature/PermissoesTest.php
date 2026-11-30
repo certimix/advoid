@@ -25,6 +25,7 @@ class PermissoesTest extends TestCase
             'usuarios.index'      => ['admin'],
             'escritorio.settings' => ['admin'],
             'equipes.index'       => ['admin'],
+            'auditoria.index'     => ['admin'],
             'processos.create'    => ['admin', 'advogado', 'secretaria'],
             'dna.create'          => ['admin', 'advogado'],
             'clientes.create'     => ['admin', 'advogado', 'secretaria', 'estagiario'],

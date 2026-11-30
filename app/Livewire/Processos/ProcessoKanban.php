@@ -28,7 +28,7 @@ class ProcessoKanban extends Component
 
         Processo::where('escritorio_id', $eid)
             ->whereKey($processoId)
-            ->update(['fase_id' => $faseId ?: null]);
+            ->get()->each->update(['fase_id' => $faseId ?: null]);
     }
 
     public function criarFasesPadrao(): void

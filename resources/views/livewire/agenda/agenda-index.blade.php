@@ -3,11 +3,12 @@
         <div class="rounded-lg bg-green-50 px-4 py-2 text-sm text-green-700 dark:bg-green-900/30 dark:text-green-300">{{ session('ok') }}</div>
     @endif
 
-    <div class="flex items-center justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
             <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Agenda</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400">Audiências, julgamentos, perícias e compromissos do escritório.</p>
         </div>
+        <a href="{{ route('agenda.exportar') }}" class="ml-auto mr-2 text-sm font-bold text-primary-700 hover:underline" title="Arquivo .ics com seus compromissos, prazos e tarefas">Levar para Google ou Outlook</a>
         @can('agenda.editar')
         <a href="{{ route('agenda.create') }}" wire:navigate
            class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700">

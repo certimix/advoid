@@ -4,6 +4,8 @@ namespace App\Livewire\Clientes;
 
 use Illuminate\Support\Facades\Gate;
 use App\Models\Cliente;
+use App\Support\CpfCnpj;
+use Closure;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -53,7 +55,12 @@ class ClienteForm extends Component
         return [
             'tipo'        => ['required', 'in:fisica,juridica'],
             'nome'        => ['required', 'string', 'max:255'],
-            'cpf_cnpj'    => ['nullable', 'string', 'max:18'],
+            'cpf_cnpj'    => ['nullable', 'string', 'max:18', function (string $campo, mixed $valor, Closure $falhar) {
+                // cadastro antigo não trava: só confere quando o número é novo ou mudou
+                if ($valor !== $this->cliente?->cpf_cnpj && ! CpfCnpj::valido($valor)) {
+                    $falhar('CPF ou CNPJ inválido. Confira os números.');
+                }
+            }],
             'rg'          => ['nullable', 'string', 'max:20'],
             'email'       => ['nullable', 'email', 'max:255'],
             'telefone'    => ['nullable', 'string', 'max:20'],

@@ -29,7 +29,8 @@
             </div>
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Número do processo (CNJ)</label>
-                <input type="text" wire:model="numero_processo" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                <input type="text" wire:model.blur="numero_processo" class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                @error('numero_processo') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </div>
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Pasta / nº interno</label>

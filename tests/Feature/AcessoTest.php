@@ -47,7 +47,7 @@ class AcessoTest extends TestCase
             'financeiro.index', 'financeiro.create', 'clientes.index', 'clientes.create',
             'dna.index', 'dna.create', 'publicacoes.index', 'publicacoes.create',
             'equipes.index', 'equipes.create', 'escritorio.settings',
-            'prazos.calculadora', 'prazos.calendario', 'usuarios.index', 'conta', 'documentos.index', 'relatorios.index', 'documentos.gerar', 'tarefas.index',
+            'prazos.calculadora', 'prazos.calendario', 'usuarios.index', 'conta', 'documentos.index', 'busca', 'auditoria.index', 'agenda.exportar', 'relatorios.index', 'documentos.gerar', 'tarefas.index',
         ];
 
         foreach ($rotas as $rota) {

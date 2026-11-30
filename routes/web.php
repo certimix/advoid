@@ -95,6 +95,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/usuarios', \App\Livewire\Usuarios\UsuarioIndex::class)->name('usuarios.index');
     Route::get('/relatorios', \App\Livewire\Relatorios\RelatorioIndex::class)->name('relatorios.index');
 
+    Route::get('/busca', \App\Livewire\Busca\BuscaGlobal::class)->name('busca');
+    Route::get('/historico', \App\Livewire\Auditoria\AuditoriaIndex::class)->name('auditoria.index');
+    Route::get('/agenda-exportar', \App\Http\Controllers\ExportarAgenda::class)->name('agenda.exportar');
+
     Route::get('/tarefas', \App\Livewire\Tarefas\TarefaPainel::class)->name('tarefas.index');
 
     Route::get('/documentos', \App\Livewire\Documentos\DocumentoPainel::class)->name('documentos.index');

@@ -29,7 +29,7 @@ class AgendaIndex extends Component
         Gate::authorize('agenda.editar');
 
         Compromisso::where('escritorio_id', Auth::user()->escritorio_id)
-            ->whereKey($id)->update(['status' => 'realizado']);
+            ->whereKey($id)->get()->each->update(['status' => 'realizado']);
     }
 
     public function cancelar(int $id): void
@@ -37,7 +37,7 @@ class AgendaIndex extends Component
         Gate::authorize('agenda.editar');
 
         Compromisso::where('escritorio_id', Auth::user()->escritorio_id)
-            ->whereKey($id)->update(['status' => 'cancelado']);
+            ->whereKey($id)->get()->each->update(['status' => 'cancelado']);
     }
 
     public function limparFiltros(): void

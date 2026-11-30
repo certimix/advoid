@@ -18,7 +18,7 @@ class EquipeIndex extends Component
 
     public function excluir(int $id): void
     {
-        Equipe::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->delete();
+        Equipe::where('escritorio_id', Auth::user()->escritorio_id)->whereKey($id)->get()->each->delete();
     }
 
     public function render()

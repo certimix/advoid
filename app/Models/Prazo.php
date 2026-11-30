@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditavel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Prazo extends Model
 {
+    use Auditavel;
+
     protected $fillable = [
         'escritorio_id', 'processo_id', 'responsavel_id', 'titulo', 'descricao',
         'data_prazo', 'data_fatal', 'tipo', 'prioridade', 'status', 'concluido_em',
