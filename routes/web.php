@@ -93,6 +93,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/escritorio', \App\Livewire\Escritorio\EscritorioSettings::class)->name('escritorio.settings');
 
     Route::get('/usuarios', \App\Livewire\Usuarios\UsuarioIndex::class)->name('usuarios.index');
+    Route::get('/relatorios', \App\Livewire\Relatorios\RelatorioIndex::class)->name('relatorios.index');
+
     Route::get('/tarefas', \App\Livewire\Tarefas\TarefaPainel::class)->name('tarefas.index');
 
     Route::get('/documentos', \App\Livewire\Documentos\DocumentoPainel::class)->name('documentos.index');

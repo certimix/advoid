@@ -20,6 +20,7 @@
         ['tarefas.index', 'Tarefas', 'M9 12.75 11.25 15 15 9.75M5.25 4.5h13.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V6a1.5 1.5 0 0 1 1.5-1.5Z'],
         ['agenda.index', 'Agenda', 'M6.75 3v2.25M17.25 3v2.25M3.75 8.25h16.5M4.5 6h15a1.5 1.5 0 0 1 1.5 1.5V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5V7.5A1.5 1.5 0 0 1 4.5 6Z'],
         ['financeiro.index', 'Financeiro', 'M3 6.75h18v10.5H3zM12 14.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z'],
+        ['relatorios.index', 'Relatórios', 'M4.5 19.5h15M7.5 16.5v-4.5M12 16.5v-9M16.5 16.5v-6.75'],
         ['dna.index', 'DNA Jurídico', 'M6 3.75h8.25L18 7.5v12.75a.75.75 0 0 1-.75.75H6a.75.75 0 0 1-.75-.75V4.5A.75.75 0 0 1 6 3.75ZM13.5 3.75V7.5H18M8.25 12h7.5M8.25 15.75h7.5'],
         ['documentos.index', 'Documentos', 'M3.75 9.75V6a1.5 1.5 0 0 1 1.5-1.5h4.5l1.5 2.25h7.5a1.5 1.5 0 0 1 1.5 1.5v1.5M3.75 9.75h16.5v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5Z'],
         ['publicacoes.index', 'Publicações', 'M15 17.25a3 3 0 0 1-6 0M18 9A6 6 0 0 0 6 9c0 4.5-2.25 5.25-2.25 5.25h16.5S18 13.5 18 9Z'],
@@ -27,7 +28,7 @@
         ['equipes.index', 'Equipes', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19.5a6 6 0 0 1 12 0M16.5 11.25a2.5 2.5 0 1 0 0-5M16.5 13.5a5 5 0 0 1 4.5 2.78'],
     ];
     // itens que só aparecem para quem tem a permissão
-    $exige = ['financeiro.index' => 'financeiro.gerir', 'usuarios.index' => 'usuarios.gerir', 'equipes.index' => 'equipes.gerir'];
+    $exige = ['relatorios.index' => 'relatorios.ver', 'financeiro.index' => 'financeiro.gerir', 'usuarios.index' => 'usuarios.gerir', 'equipes.index' => 'equipes.gerir'];
     $nav = array_filter($nav, fn ($item) => ! isset($exige[$item[0]]) || auth()->user()?->can($exige[$item[0]]));
     $ativo = fn ($rota) => request()->routeIs(explode('.', $rota)[0] . '*');
 @endphp
