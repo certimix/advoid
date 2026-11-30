@@ -47,12 +47,10 @@ class AndamentosDoPushTest extends TestCase
 
         $this->assertSame(1, $resultado['novos']);
         $this->assertSame(['10'], $caixa->lidas);
-        $this->assertDatabaseHas('movimentacoes', [
-            'processo_id' => $processo->id,
-            'origem' => 'push',
-            'data' => '2026-11-29',
-            'descricao' => 'Juntada de contestação.',
-        ]);
+        $lancado = $processo->movimentacoes()->sole();
+        $this->assertSame('2026-11-29', $lancado->data->format('Y-m-d'));
+        $this->assertSame('push', $lancado->origem);
+        $this->assertSame('Juntada de contestação.', $lancado->descricao);
         $this->assertSame(0, $outro->movimentacoes()->count());
         // entra no histórico sem dono, porque veio do agendamento
         $this->assertDatabaseHas('auditoria', ['modelo' => 'Movimentacao', 'acao' => 'criou', 'user_id' => null]);

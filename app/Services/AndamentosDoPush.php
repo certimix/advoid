@@ -35,15 +35,30 @@ class AndamentosDoPush
                     continue;
                 }
 
-                foreach ($encontrados as $processoId) {
-                    $movimentacao = Movimentacao::firstOrCreate([
-                        'processo_id' => $processoId,
-                        'data' => $item['data'] ?: today()->format('Y-m-d'),
-                        'origem' => 'push',
-                        'descricao' => $item['descricao'],
-                    ], ['tipo' => 'andamento']);
+                $data = $item['data'] ?: today()->format('Y-m-d');
 
-                    $resultado[$movimentacao->wasRecentlyCreated ? 'novos' : 'repetidos']++;
+                foreach ($encontrados as $processoId) {
+                    // whereDate para a comparação valer tanto no MySQL quanto no SQLite
+                    $repetido = Movimentacao::where('processo_id', $processoId)
+                        ->where('origem', 'push')
+                        ->where('descricao', $item['descricao'])
+                        ->whereDate('data', $data)
+                        ->exists();
+
+                    if ($repetido) {
+                        $resultado['repetidos']++;
+
+                        continue;
+                    }
+
+                    Movimentacao::create([
+                        'processo_id' => $processoId,
+                        'data' => $data,
+                        'origem' => 'push',
+                        'tipo' => 'andamento',
+                        'descricao' => $item['descricao'],
+                    ]);
+                    $resultado['novos']++;
                 }
             }
 
