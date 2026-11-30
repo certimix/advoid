@@ -37,6 +37,36 @@
         @endforeach
     </div>
 
+    @php
+        $pendencias = $meusPrazos->map(fn ($x) => ['tipo' => 'Prazo', 'titulo' => $x->titulo, 'data' => $x->data_prazo, 'processo' => $x->processo])
+            ->concat($minhasTarefas->map(fn ($x) => ['tipo' => 'Tarefa', 'titulo' => $x->titulo, 'data' => $x->data_limite, 'processo' => $x->processo]))
+            ->sortBy('data')->values();
+    @endphp
+    <div class="rounded-xl border border-gray-200 bg-white p-6">
+        <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-gray-700">Meus vencimentos até 7 dias</h2>
+            <a href="{{ route('tarefas.index') }}" wire:navigate class="text-sm font-medium text-primary-700 hover:underline">Minhas tarefas</a>
+        </div>
+        <div class="divide-y divide-gray-100">
+            @forelse ($pendencias as $item)
+                <div class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                    <div>
+                        <span class="font-medium text-gray-900">{{ $item['titulo'] }}</span>
+                        <span class="ml-2 text-xs text-gray-500">{{ $item['tipo'] }}</span>
+                        @if ($item['processo'])
+                            <a href="{{ route('processos.show', $item['processo']) }}" wire:navigate class="ml-2 text-xs text-primary-700 hover:underline">{{ $item['processo']->numero_processo ?: 'Proc. #'.$item['processo']->id }}</a>
+                        @endif
+                    </div>
+                    <span class="text-xs {{ $item['data']->lt(today()) ? 'font-semibold text-red-700' : 'text-gray-500' }}">
+                        {{ $item['data']->lt(today()) ? 'Atrasado: ' : ($item['data']->isToday() ? 'Hoje: ' : '') }}{{ $item['data']->format('d/m/Y') }}
+                    </span>
+                </div>
+            @empty
+                <p class="py-3 text-sm text-gray-500">Nada seu vence nos próximos 7 dias.</p>
+            @endforelse
+        </div>
+    </div>
+
     <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
         <h2 class="mb-4 text-sm font-semibold text-gray-700 dark:text-gray-300">Próximos compromissos</h2>
         <div class="divide-y divide-gray-100 dark:divide-gray-700">

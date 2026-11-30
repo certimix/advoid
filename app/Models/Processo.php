@@ -29,6 +29,7 @@ class Processo extends Model
 
     public function partes(): HasMany { return $this->hasMany(Parte::class); }
     public function movimentacoes(): HasMany { return $this->hasMany(Movimentacao::class)->latest('data'); }
+    public function tarefas(): HasMany { return $this->hasMany(Tarefa::class); }
     public function prazos(): HasMany { return $this->hasMany(Prazo::class); }
     public function compromissos(): HasMany { return $this->hasMany(Compromisso::class); }
     public function publicacoes(): HasMany { return $this->hasMany(Publicacao::class); }

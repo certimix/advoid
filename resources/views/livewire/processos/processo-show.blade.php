@@ -23,7 +23,7 @@
     <div class="border-b border-gray-200 dark:border-gray-700">
         <nav class="-mb-px flex gap-6">
             @php
-                $abas = ['dados' => 'Dados', 'partes' => 'Partes', 'andamentos' => 'Andamentos', 'prazos' => 'Prazos', 'documentos' => 'Documentos'];
+                $abas = ['dados' => 'Dados', 'partes' => 'Partes', 'andamentos' => 'Andamentos', 'prazos' => 'Prazos', 'tarefas' => 'Tarefas', 'documentos' => 'Documentos'];
                 if (auth()->user()->can('financeiro.gerir')) { $abas['financeiro'] = 'Financeiro'; }
             @endphp
             @foreach ($abas as $valor => $rotulo)
@@ -194,6 +194,10 @@
                     @endforelse
                 </div>
             </div>
+        @endif
+
+        @if ($aba === 'tarefas')
+            <livewire:tarefas.tarefa-painel :processo-id="$processo->id" :key="'tarefas-processo-'.$processo->id" />
         @endif
 
         @if ($aba === 'documentos')

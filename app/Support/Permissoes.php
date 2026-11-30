@@ -32,6 +32,8 @@ final class Permissoes
         'calendario.gerir' => ['admin', 'advogado'],
         'documentos.enviar' => ['admin', 'advogado', 'secretaria', 'estagiario'],
         'documentos.excluir' => ['admin', 'advogado'],
+        'tarefas.editar' => ['admin', 'advogado', 'secretaria', 'estagiario', 'financeiro'],
+        'tarefas.excluir' => ['admin', 'advogado'],
         'relatorios.ver' => ['admin', 'advogado', 'financeiro'],
     ];
 
