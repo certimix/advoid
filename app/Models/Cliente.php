@@ -21,5 +21,6 @@ class Cliente extends Model
 
     public function escritorio(): BelongsTo { return $this->belongsTo(Escritorio::class); }
     public function processos(): HasMany { return $this->hasMany(Processo::class); }
+    public function documentos(): HasMany { return $this->hasMany(Documento::class); }
     public function atendimentos(): HasMany { return $this->hasMany(Atendimento::class); }
 }

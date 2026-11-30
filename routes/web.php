@@ -92,6 +92,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/escritorio', \App\Livewire\Escritorio\EscritorioSettings::class)->name('escritorio.settings');
 
     Route::get('/usuarios', \App\Livewire\Usuarios\UsuarioIndex::class)->name('usuarios.index');
+    Route::get('/documentos', \App\Livewire\Documentos\DocumentoPainel::class)->name('documentos.index');
+    Route::get('/documentos/{documento}/baixar', \App\Http\Controllers\BaixarDocumento::class)->name('documentos.baixar');
+
     Route::get('/minha-conta', \App\Livewire\Conta\MinhaConta::class)->name('conta');
 
     Route::get('/prazos', \App\Livewire\Prazos\CalculadoraPrazos::class)->name('prazos.calculadora');

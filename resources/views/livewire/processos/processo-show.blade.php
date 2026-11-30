@@ -23,7 +23,7 @@
     <div class="border-b border-gray-200 dark:border-gray-700">
         <nav class="-mb-px flex gap-6">
             @php
-                $abas = ['dados' => 'Dados', 'partes' => 'Partes', 'andamentos' => 'Andamentos', 'prazos' => 'Prazos'];
+                $abas = ['dados' => 'Dados', 'partes' => 'Partes', 'andamentos' => 'Andamentos', 'prazos' => 'Prazos', 'documentos' => 'Documentos'];
                 if (auth()->user()->can('financeiro.gerir')) { $abas['financeiro'] = 'Financeiro'; }
             @endphp
             @foreach ($abas as $valor => $rotulo)
@@ -196,6 +196,10 @@
             </div>
         @endif
 
+        @if ($aba === 'documentos')
+            <livewire:documentos.documento-painel :processo-id="$processo->id" :key="'documentos-processo-'.$processo->id" />
+        @endif
+
         @if ($aba === 'financeiro')
             @php
                 $receitas = $processo->lancamentos->where('tipo','receita')->sum('valor');
@@ -228,7 +232,7 @@
                             </span>
                         </div>
                     @empty
-                        <p class="py-3 text-sm text-gray-500">Nenhum lançamento vinculado. (Módulo Financeiro vem a seguir.)</p>
+                        <p class="py-3 text-sm text-gray-500">Nenhum lançamento vinculado a este processo.</p>
                     @endforelse
                 </div>
             </div>

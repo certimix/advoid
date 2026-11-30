@@ -81,4 +81,9 @@
             </div>
         </div>
     </div>
+
+    <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+        <h2 class="mb-3 text-sm font-semibold text-gray-700 dark:text-gray-300">Documentos</h2>
+        <livewire:documentos.documento-painel :cliente-id="$cliente->id" :key="'documentos-cliente-'.$cliente->id" />
+    </div>
 </div>
