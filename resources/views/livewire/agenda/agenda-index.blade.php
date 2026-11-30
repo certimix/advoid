@@ -96,11 +96,11 @@
                                 'tarefa' => 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300',
                             ];
                         @endphp
-                        <div wire:key="comp-{{ $c->id }}" class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+                        <div wire:key="comp-{{ $c->id }}" class="flex flex-wrap items-start gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
                             <div class="w-14 shrink-0 text-center">
                                 <div class="text-lg font-semibold text-gray-900 dark:text-white">{{ $c->inicio->format('H:i') }}</div>
                             </div>
-                            <div class="min-w-0 flex-1">
+                            <div class="min-w-0 flex-1 basis-56">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="inline-flex rounded px-2 py-0.5 text-xs font-medium capitalize {{ $tcores[$c->tipo] ?? 'bg-gray-100 text-gray-600' }}">{{ $c->tipo }}</span>
                                     <span class="font-medium text-gray-900 dark:text-white {{ $c->status === 'cancelado' ? 'text-gray-400 line-through' : '' }}">{{ $c->titulo }}</span>
