@@ -30,6 +30,7 @@ class CalculadoraPrazos extends Component
     public ?int $processo_id = null;
 
     public string $marco = 'disponibilizacao';
+    #[Url(as: 'data')]
     public string $data = '';
     public ?int $dias = 15;
     public string $abrangencia = '';
@@ -47,7 +48,9 @@ class CalculadoraPrazos extends Component
 
     public function mount(): void
     {
-        $this->data = now()->format('Y-m-d');
+        if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $this->data)) {
+            $this->data = now()->format('Y-m-d');
+        }
         $this->responsavel_id = Auth::id();
         $this->aplicarProcesso();
     }

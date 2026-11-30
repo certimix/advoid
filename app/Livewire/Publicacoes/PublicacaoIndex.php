@@ -4,6 +4,10 @@ namespace App\Livewire\Publicacoes;
 
 use Illuminate\Support\Facades\Gate;
 use App\Models\Publicacao;
+use App\Models\Escritorio;
+use App\Services\Djen;
+use Illuminate\Support\Facades\RateLimiter;
+use RuntimeException;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Url;
@@ -20,6 +24,43 @@ class PublicacaoIndex extends Component
 
     #[Url]
     public string $filtro = 'nao_lidas'; // nao_lidas, lidas, todas
+
+    /** @var list<string> */
+    public array $avisos = [];
+
+    public function buscarNoDjen(Djen $djen): void
+    {
+        Gate::authorize('publicacoes.tratar');
+
+        $this->resetErrorBag();
+        $this->avisos = [];
+        $escritorio = Escritorio::findOrFail(Auth::user()->escritorio_id);
+
+        if (! RateLimiter::attempt('djen:'.$escritorio->id, 3, fn () => true, 300)) {
+            $this->addError('djen', 'A busca já foi feita há pouco. Espere alguns minutos.');
+
+            return;
+        }
+
+        try {
+            $r = $djen->importar($escritorio, today()->subDays(7), today());
+        } catch (RuntimeException $e) {
+            $this->addError('djen', $e->getMessage());
+
+            return;
+        }
+
+        $this->avisos = $r['avisos'];
+
+        if ($r['oabs'] === 0) {
+            $this->addError('djen', 'Nenhum usuário ativo tem OAB reconhecida. Cadastre em Usuários, no formato BA12345.');
+
+            return;
+        }
+
+        $this->resetPage();
+        session()->flash('ok', "Busca dos últimos 7 dias: {$r['novas']} publicações novas, {$r['repetidas']} já estavam aqui.");
+    }
 
     public function updating($name): void
     {

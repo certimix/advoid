@@ -12,10 +12,12 @@ class Publicacao extends Model
     protected $fillable = [
         'escritorio_id', 'processo_id', 'responsavel_id',
         'data_publicacao', 'diario', 'numero_processo', 'conteudo', 'lida',
+        'origem', 'externo_id', 'data_disponibilizacao', 'link',
     ];
 
     protected $casts = [
         'data_publicacao' => 'date',
+        'data_disponibilizacao' => 'date',
         'lida' => 'boolean',
     ];
 

@@ -28,6 +28,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Diário de Justiça Eletrônico Nacional (API pública do CNJ)
+    'djen' => [
+        'url' => env('DJEN_URL', 'https://comunicaapi.pje.jus.br/api/v1'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

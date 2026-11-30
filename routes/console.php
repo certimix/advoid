@@ -6,6 +6,8 @@ use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 use App\Services\AlertasDiarios;
+use App\Services\Djen;
+use App\Models\Escritorio;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -31,6 +33,31 @@ Artisan::command('usuarios:cargo {email} {cargo}', function (string $email, stri
 
     return 0;
 })->purpose('Define o cargo de um usuário e reativa o acesso');
+
+/* Publicações do DJEN para todos os escritórios ativos */
+Artisan::command('publicacoes:buscar {--dias=5 : Quantos dias para trás}', function (Djen $djen) {
+    $falhou = false;
+    $dias = max(1, min(30, (int) $this->option('dias')));
+
+    foreach (Escritorio::where('ativo', true)->orderBy('id')->get() as $escritorio) {
+        try {
+            $r = $djen->importar($escritorio, today()->subDays($dias), today());
+            $this->info("{$escritorio->nome}: {$r['novas']} novas, {$r['repetidas']} já existiam.");
+            foreach ($r['avisos'] as $aviso) {
+                $this->warn($aviso);
+            }
+        } catch (RuntimeException $e) {
+            $this->error("{$escritorio->nome}: {$e->getMessage()}");
+            report($e);
+            $falhou = true;
+        }
+    }
+
+    return $falhou ? 1 : 0;
+})->purpose('Importa as publicações do DJEN pela OAB dos advogados');
+
+// antes do resumo das 07:00
+Schedule::command('publicacoes:buscar')->dailyAt('06:30')->withoutOverlapping();
 
 /* Resumo por e-mail de prazos, tarefas e agenda */
 Artisan::command('alertas:prazos {--dias=3 : Antecedência em dias corridos}', function (AlertasDiarios $alertas) {
